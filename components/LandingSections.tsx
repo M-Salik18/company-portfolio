@@ -130,6 +130,7 @@ export default function LandingSections() {
                           width={project.imageWidth}
                           height={project.imageHeight}
                           loading="lazy"
+                          decoding="async"
                           className={`block h-auto w-full rounded-lg object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015] ${
                             project.orientation === "portrait"
                               ? "max-w-[380px] sm:max-w-[440px]"
@@ -151,7 +152,7 @@ export default function LandingSections() {
       {/* SERVICES SECTION — Clean architectural list */}
       <section
         id="services"
-        className="relative overflow-x-clip border-t border-white/8 bg-[#242527] py-20 sm:py-28 lg:py-36"
+        className="cv-auto relative overflow-x-clip border-t border-white/8 bg-[#242527] py-20 sm:py-28 lg:py-36"
       >
         <div
           aria-hidden="true"
@@ -217,7 +218,7 @@ export default function LandingSections() {
       {/* PROCESS SECTION */}
       <section
         id="process"
-        className="relative overflow-x-clip border-t border-white/8 bg-[#1B1C1E] py-20 sm:py-28 lg:py-36"
+        className="cv-auto relative overflow-x-clip border-t border-white/8 bg-[#1B1C1E] py-20 sm:py-28 lg:py-36"
       >
         <div
           aria-hidden="true"
@@ -276,7 +277,7 @@ export default function LandingSections() {
       {/* CONTACT SECTION */}
       <section
         id="contact"
-        className="relative overflow-x-clip border-t border-white/8 bg-[#1B1C1E] py-20 sm:py-28 lg:py-36"
+        className="cv-auto relative overflow-x-clip border-t border-white/8 bg-[#1B1C1E] py-20 sm:py-28 lg:py-36"
       >
         <div
           aria-hidden="true"
@@ -293,7 +294,7 @@ export default function LandingSections() {
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-1/2 h-64 w-[520px] -translate-x-1/2 rounded-full bg-[#F5C64F]/[0.09] blur-[110px]"
+              className="pointer-events-none absolute -top-16 left-1/2 h-80 w-[620px] -translate-x-1/2 rounded-full glow-gold-soft"
             />
 
             <p className="relative z-10 font-display text-xs font-medium uppercase tracking-[0.26em] text-[#F5C64F]">

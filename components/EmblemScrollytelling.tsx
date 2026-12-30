@@ -45,7 +45,6 @@ function sampleChoreography(progress: number, isMobile: boolean) {
   let scale = 1.0;
   let offsetX = 0; // fraction of viewport width
   let offsetY = 0; // fraction of viewport height
-  let blurPx = 0;
   let sweepProgress = -1; // -1 = inactive, [0..1] = gold light sweep pass
   let obsidianMix = 0; // 0 = #1B1C1E charcoal matte, 1 = #060607 deep obsidian peak
 
@@ -61,7 +60,6 @@ function sampleChoreography(progress: number, isMobile: boolean) {
     frameFloat = lerp(0, 127, t);
     scale = lerp(1.02, 1.055, t);
     offsetX = isMobile ? 0 : lerp(0, 0.085, smoothstep(Math.min(1, t * 1.15)));
-    blurPx = Math.sin(t * Math.PI) * 0.9;
     sweepProgress = clamp01((p - 0.24) / 0.18);
     obsidianMix = lerp(0, 0.35, t);
   } else if (p <= 0.65) {
@@ -70,7 +68,6 @@ function sampleChoreography(progress: number, isMobile: boolean) {
     frameFloat = lerp(127, TOTAL_FRAMES - 1, t);
     scale = lerp(1.055, 1.03, t);
     offsetX = isMobile ? 0 : lerp(0.085, -0.085, smoothstep(t));
-    blurPx = Math.sin(t * Math.PI) * 1.4;
     if (p >= 0.42 && p <= 0.6) {
       sweepProgress = clamp01((p - 0.42) / 0.18);
     }
@@ -91,7 +88,6 @@ function sampleChoreography(progress: number, isMobile: boolean) {
     scale = lerp(1.07, 0.985, t);
     offsetX = isMobile ? 0 : lerp(0.075, 0, smoothstep(t));
     offsetY = isMobile ? lerp(0, -0.08, smoothstep(t)) : lerp(0, -0.07, smoothstep(t));
-    blurPx = Math.sin(t * Math.PI) * 1.1;
     sweepProgress = clamp01((p - 0.87) / 0.11);
     obsidianMix = lerp(1, 0, smoothstep(t));
   }
@@ -101,7 +97,6 @@ function sampleChoreography(progress: number, isMobile: boolean) {
     scale,
     offsetX,
     offsetY,
-    blurPx,
     sweepProgress,
     obsidianMix,
   };
@@ -110,6 +105,7 @@ function sampleChoreography(progress: number, isMobile: boolean) {
 /**
  * Draw an image onto the canvas centered with balanced aspect fit
  * so the emblem feels full-bleed yet never crops awkwardly on any screen.
+ * No ctx.filter blur is used so rendering stays GPU/CPU fast on all devices.
  */
 function drawFrame(
   ctx: CanvasRenderingContext2D,
@@ -118,8 +114,7 @@ function drawFrame(
   height: number,
   scale: number,
   offsetX: number,
-  offsetY: number,
-  blurPx: number
+  offsetY: number
 ) {
   const imgRatio = img.naturalWidth / img.naturalHeight;
   const viewRatio = width / height;
@@ -151,10 +146,7 @@ function drawFrame(
   const dx = (width - drawW) / 2 + width * offsetX;
   const dy = (height - drawH) / 2 + height * offsetY;
 
-  ctx.save();
-  ctx.filter = blurPx > 0.15 ? `blur(${blurPx.toFixed(2)}px)` : "none";
   ctx.drawImage(img, dx, dy, drawW, drawH);
-  ctx.restore();
 }
 
 function getNearestLoadedFrame(
@@ -362,16 +354,34 @@ function ScrollSequenceStage() {
 
     let cancelled = false;
     let rafId = 0;
+    let idleTimerId = 0;
     let isMobile = window.innerWidth < 768;
+    let inView = true;
+    let pageVisible = !document.hidden;
 
     const frames: (HTMLImageElement | null)[] = new Array(TOTAL_FRAMES).fill(null);
 
     let viewW = window.innerWidth;
     let viewH = window.innerHeight;
+    let sectionTop = 0;
+    let maxScroll = 1;
     let targetProgress = 0;
     let currentProgress = 0;
     let lastRenderedKey = "";
     let lastChapter = "01";
+    let lastBgColor = "";
+    let lastSweepKey = "";
+    let lastProgressStr = "";
+
+    const measureSection = () => {
+      const rect = section.getBoundingClientRect();
+      sectionTop = rect.top + window.scrollY;
+      maxScroll = Math.max(1, section.offsetHeight - window.innerHeight);
+    };
+
+    const readScrollProgress = () => {
+      targetProgress = clamp01((window.scrollY - sectionTop) / maxScroll);
+    };
 
     const updateCanvasSize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -379,116 +389,57 @@ function ScrollSequenceStage() {
       viewH = Math.max(1, rect.height || window.innerHeight);
       isMobile = window.innerWidth < 768;
 
-      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+      // Cap DPR to slash pixel fill rate while keeping crisp motion clarity
+      const maxDpr = isMobile ? 1.25 : 1.5;
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       canvas.width = Math.round(viewW * dpr);
       canvas.height = Math.round(viewH * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      measureSection();
       lastRenderedKey = "";
     };
 
-    const readScrollProgress = () => {
-      const rect = section.getBoundingClientRect();
-      const maxScroll = Math.max(1, section.offsetHeight - window.innerHeight);
-      targetProgress = clamp01(-rect.top / maxScroll);
-    };
-
-    const loadSingleFrame = (index: number, mobile: boolean): Promise<void> => {
-      return new Promise((resolve) => {
-        if (cancelled) return resolve();
-        const existing = frames[index];
-        if (existing && existing.complete && existing.naturalWidth > 0) {
-          return resolve();
-        }
-        const img = new Image();
-        img.decoding = "async";
-        img.src = getSequenceFrameUrl(index + 1, mobile);
-        img.onload = () => {
-          if (!cancelled) {
-            frames[index] = img;
-            if (index === 0) {
-              setFirstFrameReady(true);
-            }
-            lastRenderedKey = "";
-          }
-          resolve();
-        };
-        img.onerror = () => resolve();
-      });
-    };
-
-    // Priority preload: frame 0 & 191 + evenly spaced keyframes first, then fill all remaining
-    const preloadSequence = async () => {
-      const mobile = isMobile;
-      await Promise.all([
-        loadSingleFrame(0, mobile),
-        loadSingleFrame(TOTAL_FRAMES - 1, mobile),
-      ]);
-      if (cancelled) return;
-
-      const priority: number[] = [];
-      const remainder: number[] = [];
-      for (let i = 1; i < TOTAL_FRAMES - 1; i++) {
-        if (i % 8 === 0) priority.push(i);
-        else remainder.push(i);
-      }
-
-      const loadQueue = async (indices: number[], concurrency: number) => {
-        let cursor = 0;
-        const worker = async () => {
-          while (!cancelled && cursor < indices.length) {
-            const idx = indices[cursor++];
-            await loadSingleFrame(idx, mobile);
-          }
-        };
-        await Promise.all(
-          Array.from({ length: concurrency }, () => worker())
-        );
-      };
-
-      await loadQueue(priority, 6);
-      await loadQueue(remainder, 6);
-    };
-
-    const tick = () => {
-      if (cancelled) return;
-
-      readScrollProgress();
-
-      // Weighted cinematic damping so mouse wheel ticks glide smoothly
-      const diff = targetProgress - currentProgress;
-      if (Math.abs(diff) > 0.00015) {
-        currentProgress += diff * 0.14;
-      } else {
-        currentProgress = targetProgress;
-      }
-
+    const renderState = () => {
       const choreo = sampleChoreography(currentProgress, isMobile);
       const targetFrameIdx = Math.round(choreo.frameFloat);
       const frameImg = getNearestLoadedFrame(frames, targetFrameIdx);
 
-      // Update backdrop seamless blend from #1B1C1E -> #060607
+      // Update backdrop seamless blend from #1B1C1E -> #060607 only when changed
       if (backdropRef.current) {
         const r = Math.round(lerp(27, 5, choreo.obsidianMix));
         const g = Math.round(lerp(28, 5, choreo.obsidianMix));
         const b = Math.round(lerp(30, 6, choreo.obsidianMix));
-        backdropRef.current.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
-      }
-
-      // Update subtle gold light sweep
-      if (sweepRef.current) {
-        if (choreo.sweepProgress >= 0 && choreo.sweepProgress <= 1) {
-          const xPct = lerp(-70, 70, choreo.sweepProgress);
-          const alpha = Math.sin(choreo.sweepProgress * Math.PI) * 0.85;
-          sweepRef.current.style.opacity = alpha.toFixed(3);
-          sweepRef.current.style.transform = `translate3d(${xPct.toFixed(2)}%, 0, 0)`;
-        } else {
-          sweepRef.current.style.opacity = "0";
+        const color = `rgb(${r}, ${g}, ${b})`;
+        if (color !== lastBgColor) {
+          backdropRef.current.style.backgroundColor = color;
+          lastBgColor = color;
         }
       }
 
-      // Update hairline progress bar
+      // Update subtle gold light sweep only when changed
+      if (sweepRef.current) {
+        if (choreo.sweepProgress >= 0 && choreo.sweepProgress <= 1) {
+          const xPct = lerp(-70, 70, choreo.sweepProgress).toFixed(1);
+          const alpha = (Math.sin(choreo.sweepProgress * Math.PI) * 0.9).toFixed(2);
+          const sweepKey = `${xPct}_${alpha}`;
+          if (sweepKey !== lastSweepKey) {
+            sweepRef.current.style.opacity = alpha;
+            sweepRef.current.style.transform = `translate3d(${xPct}%, 0, 0)`;
+            lastSweepKey = sweepKey;
+          }
+        } else if (lastSweepKey !== "off") {
+          sweepRef.current.style.opacity = "0";
+          lastSweepKey = "off";
+        }
+      }
+
+      // Update hairline progress bar only when changed
       if (progressBarRef.current) {
-        progressBarRef.current.style.transform = `scaleX(${currentProgress.toFixed(4)})`;
+        const progStr = currentProgress.toFixed(3);
+        if (progStr !== lastProgressStr) {
+          progressBarRef.current.style.transform = `scaleX(${progStr})`;
+          lastProgressStr = progStr;
+        }
       }
 
       // Update chapter index only when it changes
@@ -509,9 +460,7 @@ function ScrollSequenceStage() {
 
       const renderKey = `${frameImg?.src ?? "none"}_${choreo.scale.toFixed(
         3
-      )}_${choreo.offsetX.toFixed(3)}_${choreo.offsetY.toFixed(
-        3
-      )}_${choreo.blurPx.toFixed(1)}_${viewW}x${viewH}`;
+      )}_${choreo.offsetX.toFixed(3)}_${choreo.offsetY.toFixed(3)}_${viewW}x${viewH}`;
 
       if (frameImg && renderKey !== lastRenderedKey) {
         ctx.clearRect(0, 0, viewW, viewH);
@@ -522,27 +471,187 @@ function ScrollSequenceStage() {
           viewH,
           choreo.scale,
           choreo.offsetX,
-          choreo.offsetY,
-          choreo.blurPx
+          choreo.offsetY
         );
         lastRenderedKey = renderKey;
       }
+    };
 
+    const scheduleTick = () => {
+      if (cancelled || rafId || !inView || !pageVisible) return;
       rafId = window.requestAnimationFrame(tick);
     };
+
+    const tick = () => {
+      rafId = 0;
+      if (cancelled || !inView || !pageVisible) return;
+
+      // Weighted cinematic damping so mouse wheel ticks glide smoothly
+      const diff = targetProgress - currentProgress;
+      const moving = Math.abs(diff) > 0.0005;
+      currentProgress = moving ? currentProgress + diff * 0.16 : targetProgress;
+
+      renderState();
+
+      // Demand-driven: stop RAF completely once settled!
+      if (moving) {
+        scheduleTick();
+      }
+    };
+
+    const loadSingleFrame = (index: number, mobile: boolean): Promise<void> => {
+      return new Promise((resolve) => {
+        if (cancelled) return resolve();
+        const existing = frames[index];
+        if (existing && existing.complete && existing.naturalWidth > 0) {
+          return resolve();
+        }
+        const img = new Image();
+        img.decoding = "async";
+        img.src = getSequenceFrameUrl(index + 1, mobile);
+        img.onload = () => {
+          const finish = () => {
+            if (cancelled) return resolve();
+            frames[index] = img;
+            if (index === 0) {
+              setFirstFrameReady(true);
+            }
+            lastRenderedKey = "";
+            if (inView && pageVisible) {
+              scheduleTick();
+            }
+            resolve();
+          };
+          if (typeof img.decode === "function") {
+            img.decode().then(finish, finish);
+          } else {
+            finish();
+          }
+        };
+        img.onerror = () => resolve();
+      });
+    };
+
+    // Smart strided preload: drastically lowers RAM, bandwidth & decode CPU
+    // Desktop: 96 frames (stride 2) | Mobile: 64 frames (stride 3) | Data Saver: 32 frames (stride 6)
+    const preloadSequence = async () => {
+      const mobile = isMobile;
+      await Promise.all([
+        loadSingleFrame(0, mobile),
+        loadSingleFrame(TOTAL_FRAMES - 1, mobile),
+      ]);
+      if (cancelled) return;
+
+      const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+      const saveData = Boolean(conn?.saveData);
+      const primaryStride = saveData ? 6 : mobile ? 6 : 4;
+      const finalStride = saveData ? 6 : mobile ? 3 : 2;
+      const concurrency = saveData ? 2 : mobile ? 3 : 4;
+
+      const priority: number[] = [];
+      const remainder: number[] = [];
+      for (let i = 1; i < TOTAL_FRAMES - 1; i++) {
+        if (i % primaryStride === 0) {
+          priority.push(i);
+        } else if (i % finalStride === 0) {
+          remainder.push(i);
+        }
+      }
+
+      const loadQueue = async (indices: number[]) => {
+        let cursor = 0;
+        const worker = async () => {
+          while (!cancelled && cursor < indices.length) {
+            const idx = indices[cursor++];
+            await loadSingleFrame(idx, mobile);
+          }
+        };
+        await Promise.all(
+          Array.from({ length: concurrency }, () => worker())
+        );
+      };
+
+      const startDeferred = async () => {
+        if (cancelled) return;
+        await loadQueue(priority);
+        if (remainder.length > 0 && !cancelled) {
+          await loadQueue(remainder);
+        }
+      };
+
+      // Defer bulk frame downloads until the browser is idle after initial paint
+      const ric = (window as Window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      }).requestIdleCallback;
+      if (typeof ric === "function") {
+        ric(() => {
+          void startDeferred();
+        }, { timeout: 600 });
+      } else {
+        idleTimerId = window.setTimeout(() => {
+          void startDeferred();
+        }, 120);
+      }
+    };
+
+    const onScroll = () => {
+      readScrollProgress();
+      scheduleTick();
+    };
+
+    const onResize = () => {
+      updateCanvasSize();
+      readScrollProgress();
+      scheduleTick();
+    };
+
+    const onVisibilityChange = () => {
+      pageVisible = !document.hidden;
+      if (pageVisible && inView) {
+        readScrollProgress();
+        scheduleTick();
+      } else if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        inView = Boolean(entry?.isIntersecting);
+        if (inView && pageVisible) {
+          measureSection();
+          readScrollProgress();
+          scheduleTick();
+        } else if (!inView && rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      },
+      { rootMargin: "120px 0px" }
+    );
+    observer.observe(section);
 
     updateCanvasSize();
     readScrollProgress();
     currentProgress = targetProgress;
+    renderState();
 
     void preloadSequence();
-    rafId = window.requestAnimationFrame(tick);
 
-    window.addEventListener("resize", updateCanvasSize, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
     return () => {
       cancelled = true;
-      window.cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", updateCanvasSize);
+      observer.disconnect();
+      if (rafId) window.cancelAnimationFrame(rafId);
+      if (idleTimerId) window.clearTimeout(idleTimerId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, []);
 
@@ -571,7 +680,7 @@ function ScrollSequenceStage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-[54vh] w-[54vh] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F5C64F]/[0.06] blur-[120px]"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-[64vh] w-[64vh] -translate-x-1/2 -translate-y-1/2 rounded-full glow-gold-soft"
         />
 
         {/* Instant-paint fallback image before canvas frame 1 finishes decoding */}
@@ -586,6 +695,8 @@ function ScrollSequenceStage() {
               <img
                 src={SEQUENCE_CONFIG.desktopStart}
                 alt="Assembled gold XYRON X emblem"
+                fetchPriority="high"
+                decoding="sync"
                 className="h-[82vh] w-auto max-w-[114vw] object-contain canvas-edge-mask md:h-[98vh] md:max-w-none"
               />
             </picture>
@@ -732,7 +843,7 @@ function ScrollSequenceStage() {
           }}
           className="absolute inset-x-0 bottom-[max(1.75rem,calc(env(safe-area-inset-bottom)+1rem))] z-20 flex flex-col items-center px-4 text-center sm:bottom-12 sm:px-6 lg:bottom-14"
         >
-          <div className="mx-auto w-full max-w-2xl rounded-[28px] border border-white/[0.08] bg-[#141517]/55 px-5 py-5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md sm:w-auto sm:px-8 sm:py-6">
+          <div className="mx-auto w-full max-w-2xl rounded-[28px] border border-white/[0.08] bg-[#141517]/74 px-5 py-5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] backdrop-blur-sm sm:w-auto sm:px-8 sm:py-6">
             <h2 className="heading-gradient font-display text-[1.75rem] font-bold leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-[52px]">
               Tell us what you need built.
             </h2>

@@ -122,6 +122,8 @@ export default function ProjectDetailLayout(props: ProjectDetailProps) {
                   alt={props.imageAlt}
                   width={props.imageWidth}
                   height={props.imageHeight}
+                  fetchPriority="high"
+                  decoding="async"
                   className={`block h-auto w-full rounded-xl object-contain ${
                     props.orientation === "portrait"
                       ? "max-w-[520px]"
@@ -139,7 +141,7 @@ export default function ProjectDetailLayout(props: ProjectDetailProps) {
         </section>
 
         {/* OVERVIEW */}
-        <section className="relative z-10 border-t border-white/8 bg-[#242527] py-20 sm:py-28">
+        <section className="cv-auto relative z-10 border-t border-white/8 bg-[#242527] py-20 sm:py-28">
           <div className="mx-auto grid max-w-[1400px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-start lg:px-12">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -174,7 +176,7 @@ export default function ProjectDetailLayout(props: ProjectDetailProps) {
         </section>
 
         {/* CAPABILITIES */}
-        <section className="relative z-10 border-t border-white/8 bg-[#1B1C1E] py-20 sm:py-28">
+        <section className="cv-auto relative z-10 border-t border-white/8 bg-[#1B1C1E] py-20 sm:py-28">
           <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
             <div className="mb-14 max-w-2xl">
               <p className="font-display text-xs font-medium uppercase tracking-[0.26em] text-[#F5C64F]">
@@ -217,7 +219,7 @@ export default function ProjectDetailLayout(props: ProjectDetailProps) {
         </section>
 
         {/* TECHNOLOGY & SUMMARY */}
-        <section className="relative z-10 border-t border-white/8 bg-[#242527] py-20 sm:py-28">
+        <section className="cv-auto relative z-10 border-t border-white/8 bg-[#242527] py-20 sm:py-28">
           <div className="mx-auto max-w-[1400px] space-y-20 px-5 sm:px-8 lg:px-12">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-5">
@@ -277,12 +279,12 @@ export default function ProjectDetailLayout(props: ProjectDetailProps) {
         </section>
 
         {/* CTA */}
-        <section className="relative z-10 border-t border-white/8 bg-[#1B1C1E] py-20 sm:py-28">
+        <section className="cv-auto relative z-10 border-t border-white/8 bg-[#1B1C1E] py-20 sm:py-28">
           <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
             <div className="surface-card relative overflow-hidden rounded-[2rem] px-7 py-14 text-center sm:px-14 sm:py-20">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-0 left-1/2 h-56 w-[480px] -translate-x-1/2 rounded-full bg-[#F5C64F]/[0.08] blur-[100px]"
+                className="pointer-events-none absolute -top-14 left-1/2 h-72 w-[560px] -translate-x-1/2 rounded-full glow-gold-soft"
               />
               <p className="relative z-10 font-display text-xs font-medium uppercase tracking-[0.26em] text-[#F5C64F]">
                 {BRAND.name} / Selected work

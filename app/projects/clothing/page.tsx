@@ -15,8 +15,8 @@ export default function ClothingProjectPage() {
       projectType="E-Commerce & Brand Platform"
       focus="Editorial UI · Lookbooks · Online store"
       image="/Images/Clothing/clothing.webp"
-      imageWidth={1024}
-      imageHeight={1536}
+      imageWidth={880}
+      imageHeight={1320}
       imageAlt="Moda clothing brand storefront screenshot"
       imageCaption="Moda fashion storefront — landing page and curated lookbook view"
       orientation="portrait"

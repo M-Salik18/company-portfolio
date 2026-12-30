@@ -47,6 +47,24 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable}`}
     >
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/images/cinamatic_transition_1-mobile.webp"
+          type="image/webp"
+          media="(max-width: 767px)"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/cinamatic_transition_1.webp"
+          type="image/webp"
+          media="(min-width: 768px)"
+          fetchPriority="high"
+        />
+      </head>
       <body className="min-h-screen bg-[#1B1C1E] text-white antialiased overflow-x-clip">
         <a
           href="#main-content"

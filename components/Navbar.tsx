@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { BRAND, NAV_LINKS, PROJECTS, WHATSAPP_URL } from "@/lib/site";
 
@@ -21,49 +21,89 @@ export default function Navbar() {
   const activeProject = PROJECTS.find((p) => pathname.startsWith(p.href));
 
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // Drive hairline progress bars via DOM refs to avoid per-pixel React re-renders
+  const desktopProgressRef = useRef<HTMLSpanElement>(null);
+  const mobileProgressRef = useRef<HTMLSpanElement>(null);
+  const scrolledRef = useRef(false);
+  const activeSectionRef = useRef<string | null>(null);
+
   useEffect(() => {
+    let rafId = 0;
+    let maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+    const applyProgress = (progress: number, isScrolled: boolean) => {
+      const transform = `scaleX(${progress.toFixed(3)})`;
+      const opacity = isScrolled ? "0.88" : "0";
+      if (desktopProgressRef.current) {
+        desktopProgressRef.current.style.transform = transform;
+        desktopProgressRef.current.style.opacity = opacity;
+      }
+      if (mobileProgressRef.current) {
+        mobileProgressRef.current.style.transform = transform;
+        mobileProgressRef.current.style.opacity = opacity;
+      }
+    };
+
     const updateScrollState = () => {
+      rafId = 0;
       const y = window.scrollY;
-      setScrolled(y > 32);
+      const nextScrolled = y > 32;
+      if (nextScrolled !== scrolledRef.current) {
+        scrolledRef.current = nextScrolled;
+        setScrolled(nextScrolled);
+      }
 
-      const doc = document.documentElement;
-      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-      setProgress(Math.min(1, Math.max(0, y / maxScroll)));
+      const progress = Math.min(1, Math.max(0, y / maxScroll));
+      applyProgress(progress, nextScrolled);
 
+      let nextSection: string | null = null;
       if (!isHome) {
-        setActiveSection(activeProject ? "projects" : null);
-        return;
+        nextSection = activeProject ? "projects" : null;
+      } else {
+        const probeY = window.innerHeight * 0.36;
+        for (const id of SECTION_IDS) {
+          const el = document.getElementById(id);
+          if (!el) continue;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= probeY && rect.bottom > probeY * 0.35) {
+            nextSection = id;
+          }
+        }
+        if (!nextSection && y > 100) {
+          const last = document.getElementById("contact");
+          if (last && last.getBoundingClientRect().top <= window.innerHeight * 0.72) {
+            nextSection = "contact";
+          }
+        }
       }
 
-      const probeY = window.innerHeight * 0.36;
-      let current: string | null = null;
-      for (const id of SECTION_IDS) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= probeY && rect.bottom > probeY * 0.35) {
-          current = id;
-        }
+      if (nextSection !== activeSectionRef.current) {
+        activeSectionRef.current = nextSection;
+        setActiveSection(nextSection);
       }
-      if (!current && y > 100) {
-        const last = document.getElementById("contact");
-        if (last && last.getBoundingClientRect().top <= window.innerHeight * 0.72) {
-          current = "contact";
-        }
+    };
+
+    const scheduleUpdate = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateScrollState);
       }
-      setActiveSection(current);
+    };
+
+    const onResize = () => {
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scheduleUpdate();
     };
 
     updateScrollState();
-    window.addEventListener("scroll", updateScrollState, { passive: true });
-    window.addEventListener("resize", updateScrollState, { passive: true });
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
     return () => {
-      window.removeEventListener("scroll", updateScrollState);
-      window.removeEventListener("resize", updateScrollState);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", onResize);
     };
   }, [isHome, activeProject]);
 
@@ -200,11 +240,9 @@ export default function Navbar() {
             className="pointer-events-none absolute inset-x-4 bottom-0 h-[1.5px] overflow-hidden rounded-full bg-transparent"
           >
             <span
-              className="block h-full origin-left bg-gradient-to-r from-[#C8922E] via-[#F5C64F] to-[#FFE3A0] transition-opacity duration-300"
-              style={{
-                transform: `scaleX(${progress.toFixed(3)})`,
-                opacity: scrolled ? 0.85 : 0,
-              }}
+              ref={desktopProgressRef}
+              className="block h-full origin-left bg-gradient-to-r from-[#C8922E] via-[#F5C64F] to-[#FFE3A0] will-change-transform"
+              style={{ transform: "scaleX(0)", opacity: 0 }}
             />
           </span>
         </motion.nav>
@@ -413,20 +451,18 @@ export default function Navbar() {
           </AnimatePresence>
 
           {/* Compact mobile scroll hairline inside collapsed island */}
-          {!menuOpen && (
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-x-4 bottom-0 h-[1.5px] overflow-hidden rounded-full transition-opacity duration-200 ${
+              menuOpen ? "opacity-0" : "opacity-100"
+            }`}
+          >
             <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-4 bottom-0 h-[1.5px] overflow-hidden rounded-full"
-            >
-              <span
-                className="block h-full origin-left bg-gradient-to-r from-[#C8922E] via-[#F5C64F] to-[#FFE3A0] transition-opacity duration-300"
-                style={{
-                  transform: `scaleX(${progress.toFixed(3)})`,
-                  opacity: scrolled ? 0.9 : 0,
-                }}
-              />
-            </span>
-          )}
+              ref={mobileProgressRef}
+              className="block h-full origin-left bg-gradient-to-r from-[#C8922E] via-[#F5C64F] to-[#FFE3A0] will-change-transform"
+              style={{ transform: "scaleX(0)", opacity: 0 }}
+            />
+          </span>
         </motion.div>
       </header>
     </>

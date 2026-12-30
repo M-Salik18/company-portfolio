@@ -15,8 +15,8 @@ export default function RouteXPage() {
       projectType="Logistics Management System"
       focus="Web dashboard · Route optimisation · AI forecasting"
       image="/Images/RouteX/login.webp"
-      imageWidth={1365}
-      imageHeight={699}
+      imageWidth={1280}
+      imageHeight={656}
       imageAlt="RouteX login portal"
       imageCaption="RouteX login portal — logistics management gateway"
       orientation="landscape"

@@ -15,8 +15,8 @@ export default function RestaurantProjectPage() {
       projectType="Restaurant Management System"
       focus="Digital menus · Table bookings · Kitchen workflow"
       image="/Images/Restuarant/restuarant.webp"
-      imageWidth={1254}
-      imageHeight={1254}
+      imageWidth={1000}
+      imageHeight={1000}
       imageAlt="DineFlow restaurant platform screenshot"
       imageCaption="DineFlow restaurant management — customer ordering and reservation portal"
       orientation="square"
