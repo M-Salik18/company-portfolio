@@ -1,0 +1,186 @@
+export const BRAND = {
+  name: "XYRON",
+  email: "xyron.comp@gmail.com",
+  whatsapp: "94781942757",
+  whatsappMessage: "Hi XYRON, I would like to discuss a project.",
+} as const;
+
+export const WHATSAPP_URL = `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(
+  BRAND.whatsappMessage
+)}`;
+
+export interface ProjectItem {
+  number: string;
+  slug: string;
+  title: string;
+  category: string;
+  summary: string;
+  tags: string[];
+  image: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageAlt: string;
+  href: string;
+  orientation: "landscape" | "portrait" | "square";
+}
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    number: "01",
+    slug: "routex",
+    title: "RouteX",
+    category: "Logistics Management System",
+    summary:
+      "Logistics management with route optimisation, delivery tracking and forecasting.",
+    tags: ["Express.js", "Flutter", "Python", "XGBoost", "Cloudflare"],
+    image: "/Images/RouteX/login.webp",
+    imageWidth: 1365,
+    imageHeight: 699,
+    imageAlt: "RouteX logistics management platform login interface",
+    href: "/projects/routex",
+    orientation: "landscape",
+  },
+  {
+    number: "02",
+    slug: "clothing",
+    title: "Moda",
+    category: "Clothing Brand & Online Store",
+    summary: "Clothing brand and online store.",
+    tags: ["Next.js", "E-Commerce", "UI/UX Design", "Tailwind CSS"],
+    image: "/Images/Clothing/clothing.webp",
+    imageWidth: 1024,
+    imageHeight: 1536,
+    imageAlt: "Moda clothing brand and e-commerce storefront screenshot",
+    href: "/projects/clothing",
+    orientation: "portrait",
+  },
+  {
+    number: "03",
+    slug: "restaurant",
+    title: "DineFlow",
+    category: "Restaurant Management System",
+    summary: "Restaurant ordering, reservations and kitchen workflow.",
+    tags: ["React", "WebSocket", "Table Booking", "Kitchen Display"],
+    image: "/Images/Restuarant/restuarant.webp",
+    imageWidth: 1254,
+    imageHeight: 1254,
+    imageAlt: "DineFlow restaurant ordering and reservation platform screenshot",
+    href: "/projects/restaurant",
+    orientation: "square",
+  },
+];
+
+export interface ServiceItem {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export const SERVICES: ServiceItem[] = [
+  {
+    number: "01",
+    title: "Web development",
+    description:
+      "Business sites, online stores, portals and multilingual web builds.",
+  },
+  {
+    number: "02",
+    title: "Software and apps",
+    description:
+      "Custom business software, SaaS platforms, mobile apps and PWAs.",
+  },
+  {
+    number: "03",
+    title: "AI and automation",
+    description:
+      "Chatbots, document search, lead capture and workflow automation.",
+  },
+  {
+    number: "04",
+    title: "Cybersecurity",
+    description:
+      "Vulnerability assessments, hardening and SIEM deployment within written scope.",
+  },
+  {
+    number: "05",
+    title: "Cloud and DevOps",
+    description:
+      "VPS setup, CI/CD pipelines, Docker, backups and uptime monitoring.",
+  },
+  {
+    number: "06",
+    title: "IT support",
+    description:
+      "Remote support, Microsoft 365, Google Workspace and small-office networks.",
+  },
+  {
+    number: "07",
+    title: "UI/UX and branding",
+    description:
+      "Brand identity, wireframes, interactive prototypes and design systems.",
+  },
+  {
+    number: "08",
+    title: "Data, IoT and integrations",
+    description:
+      "Dashboards, APIs, sensors, Raspberry Pi and connected system integrations.",
+  },
+];
+
+export interface ProcessStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export const PROCESS_STEPS: ProcessStep[] = [
+  {
+    number: "01",
+    title: "Discover",
+    description: "Understand your business, workflows and goals.",
+  },
+  {
+    number: "02",
+    title: "Plan and design",
+    description: "Define scope, architecture and interface experience.",
+  },
+  {
+    number: "03",
+    title: "Develop",
+    description: "Build, test and refine the complete system.",
+  },
+  {
+    number: "04",
+    title: "Launch and support",
+    description: "Deploy smoothly and provide ongoing care.",
+  },
+];
+
+export const NAV_LINKS = [
+  { label: "Projects", href: "/#projects" },
+  { label: "Services", href: "/#services" },
+  { label: "Process", href: "/#process" },
+  { label: "Contact", href: "/#contact" },
+] as const;
+
+export const SEQUENCE_CONFIG = {
+  totalFrames: 192,
+  desktopDir: "/images/sequence/desktop",
+  mobileDir: "/images/sequence/mobile",
+  desktopStart: "/images/cinamatic_transition_1.webp",
+  mobileStart: "/images/cinamatic_transition_1-mobile.webp",
+  desktopPeak: "/images/cinamatic_transition_2.webp",
+  mobilePeak: "/images/cinamatic_transition_2-mobile.webp",
+} as const;
+
+export function getSequenceFrameUrl(index: number, isMobile: boolean): string {
+  const clamped = Math.max(
+    1,
+    Math.min(SEQUENCE_CONFIG.totalFrames, Math.round(index))
+  );
+  const padded = String(clamped).padStart(3, "0");
+  const dir = isMobile
+    ? SEQUENCE_CONFIG.mobileDir
+    : SEQUENCE_CONFIG.desktopDir;
+  return `${dir}/frame-${padded}.webp`;
+}
