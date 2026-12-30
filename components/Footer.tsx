@@ -4,7 +4,7 @@ import { BRAND } from "@/lib/site";
 export default function Footer() {
   return (
     <footer className="border-t border-white/8 bg-[#1B1C1E]">
-      <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-4 px-5 py-8 text-sm text-white/50 sm:flex-row sm:items-center sm:px-8 lg:px-12">
+      <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-4 px-5 pt-8 pb-[max(2rem,env(safe-area-inset-bottom))] text-sm text-white/50 sm:flex-row sm:items-center sm:px-8 lg:px-12">
         <div className="flex items-center gap-3">
           <img
             src="/Images/logo.webp"

@@ -46,7 +46,7 @@ export default function ProjectDetailLayout(props: ProjectDetailProps) {
     <div className="min-h-screen bg-[#1B1C1E] text-white">
       <Navbar />
 
-      <main id="main-content" className="relative pt-16">
+      <main id="main-content" className="relative pt-20 sm:pt-24">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[680px] radial-warm opacity-90"
@@ -78,10 +78,10 @@ export default function ProjectDetailLayout(props: ProjectDetailProps) {
               <p className="font-display text-xs font-medium uppercase tracking-[0.26em] text-[#F5C64F]">
                 Project case study
               </p>
-              <h1 className="heading-gradient mt-4 font-display text-5xl font-bold leading-[0.98] tracking-[-0.04em] sm:text-6xl lg:text-7xl">
+              <h1 className="heading-gradient mt-4 font-display text-4xl font-bold leading-[0.98] tracking-[-0.04em] sm:text-6xl lg:text-7xl">
                 {props.title}
               </h1>
-              <p className="body-copy mt-6 max-w-2xl text-lg leading-[1.65] sm:text-xl">
+              <p className="body-copy mt-5 max-w-2xl text-base leading-[1.65] sm:mt-6 sm:text-xl">
                 {props.subtitle}
               </p>
             </motion.div>
@@ -197,15 +197,17 @@ export default function ProjectDetailLayout(props: ProjectDetailProps) {
                     delay: idx * 0.05,
                     ease: REVEAL_EASE,
                   }}
-                  className="grid gap-3 py-8 md:grid-cols-12 md:items-baseline md:gap-8"
+                  className="flex flex-col gap-2 py-6 md:grid md:grid-cols-12 md:items-baseline md:gap-8 md:py-8"
                 >
-                  <span className="font-display text-xs font-semibold tracking-[0.2em] text-[#F5C64F]/80 md:col-span-1">
-                    {feature.number}
-                  </span>
-                  <h3 className="font-display text-2xl font-semibold tracking-[-0.025em] text-white md:col-span-4">
-                    {feature.title}
-                  </h3>
-                  <p className="body-copy text-base leading-relaxed md:col-span-7">
+                  <div className="flex items-baseline gap-3 md:contents">
+                    <span className="shrink-0 font-display text-xs font-semibold tracking-[0.2em] text-[#F5C64F]/80 md:col-span-1">
+                      {feature.number}
+                    </span>
+                    <h3 className="font-display text-xl font-semibold tracking-[-0.025em] text-white sm:text-2xl md:col-span-4">
+                      {feature.title}
+                    </h3>
+                  </div>
+                  <p className="body-copy pl-8 text-[15px] leading-relaxed md:col-span-7 md:pl-0 md:text-base">
                     {feature.description}
                   </p>
                 </motion.article>

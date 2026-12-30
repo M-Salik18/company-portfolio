@@ -187,19 +187,16 @@ function ReducedMotionHero() {
   return (
     <section
       id="top"
-      className="relative overflow-x-clip bg-[#1B1C1E] pt-24 pb-20"
+      className="relative overflow-x-clip bg-[#1B1C1E] pt-28 pb-20 sm:pt-32"
     >
       <div className="pointer-events-none absolute inset-0 alignment-grid opacity-70" />
       <div className="pointer-events-none absolute inset-0 radial-warm" />
 
       <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         <div className="text-center">
-          <h1 className="heading-gradient font-display text-5xl font-bold leading-[0.98] tracking-[-0.04em] sm:text-7xl lg:text-8xl">
-            XYRON
-          </h1>
-          <p className="mt-4 font-display text-xl font-medium text-[#FFE3A0] sm:text-2xl">
+          <h1 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#FFE3A0] sm:text-3xl lg:text-4xl">
             Built to do real work.
-          </p>
+          </h1>
           <p className="body-copy mx-auto mt-2 max-w-xl text-base leading-relaxed sm:text-lg">
             Websites and software for your business.
           </p>
@@ -295,9 +292,8 @@ function ScrollSequenceStage() {
     offset: ["start start", "end end"],
   });
 
-  // Beat 1: 0.00 - 0.15 (top headline + bottom subtitle framing the emblem)
+  // Beat 1: 0.00 - 0.15 (bottom subtitle framing the assembled emblem)
   const beat1Opacity = useTransform(scrollYProgress, [0, 0.11, 0.165], [1, 1, 0]);
-  const beat1TopY = useTransform(scrollYProgress, [0, 0.15], [0, -24]);
   const beat1BottomY = useTransform(scrollYProgress, [0, 0.15], [0, 22]);
   const cueOpacity = useTransform(scrollYProgress, [0, 0.06], [1, 0]);
 
@@ -643,22 +639,16 @@ function ScrollSequenceStage() {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-[44vh] bg-gradient-to-t from-[#0D0E10]/95 via-[#0D0E10]/55 to-transparent md:hidden"
         />
 
-        {/* Story Beat 1 (0-15%): Framing text above & below the assembled emblem */}
+        {/* Story Beat 1 (0-15%): Subtitle framing the assembled emblem */}
         <motion.div
           style={{ opacity: beat1Opacity }}
-          className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-between px-6 pt-20 pb-12 text-center sm:pt-22 sm:pb-14"
+          className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-end px-5 pt-[max(5.5rem,calc(env(safe-area-inset-top)+4.75rem))] pb-16 text-center sm:px-8 sm:pt-24 sm:pb-14"
         >
-          <motion.div style={{ y: beat1TopY }} className="max-w-2xl">
-            <h1 className="heading-gradient font-display text-4xl font-bold leading-[0.95] tracking-[0.22em] sm:text-5xl lg:text-6xl">
-              XYRON
-            </h1>
-          </motion.div>
-
           <motion.div style={{ y: beat1BottomY }} className="max-w-xl">
-            <p className="font-display text-xl font-semibold tracking-[-0.02em] text-[#FFE3A0] sm:text-2xl lg:text-3xl">
+            <h1 className="font-display text-lg font-semibold tracking-[-0.02em] text-[#FFE3A0] sm:text-2xl lg:text-3xl">
               Built to do real work.
-            </p>
-            <p className="body-copy mt-2 text-sm leading-relaxed sm:text-base lg:text-[17px]">
+            </h1>
+            <p className="body-copy mt-1.5 text-[13.5px] leading-relaxed sm:mt-2 sm:text-base lg:text-[17px]">
               Websites and software for your business.
             </p>
           </motion.div>
@@ -668,7 +658,7 @@ function ScrollSequenceStage() {
         <motion.div
           style={{ opacity: cueOpacity }}
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5"
+          className="pointer-events-none absolute bottom-[max(0.9rem,env(safe-area-inset-bottom))] left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5"
         >
           <span className="text-[10px] font-medium uppercase tracking-[0.28em] text-white/45">
             Scroll
@@ -679,16 +669,16 @@ function ScrollSequenceStage() {
         {/* Story Beat 2 (15-40%): Left */}
         <motion.div
           style={{ opacity: beat2Opacity, x: beat2X }}
-          className="pointer-events-none absolute inset-0 z-10 flex items-end px-6 pb-16 sm:px-10 md:items-center md:pb-0 lg:px-16 xl:px-24"
+          className="pointer-events-none absolute inset-0 z-10 flex items-end px-5 pb-[max(3.75rem,calc(env(safe-area-inset-bottom)+2.5rem))] sm:px-10 md:items-center md:pb-0 lg:px-14 xl:px-24"
         >
-          <div className="max-w-md md:max-w-[330px] lg:max-w-[380px]">
-            <p className="mb-3 font-display text-[11px] font-medium uppercase tracking-[0.26em] text-[#F5C64F]">
+          <div className="max-w-md md:max-w-[330px] lg:max-w-[390px]">
+            <p className="mb-2.5 font-display text-[11px] font-medium uppercase tracking-[0.26em] text-[#F5C64F] sm:mb-3">
               01 · Products
             </p>
-            <h2 className="heading-gradient font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-4xl lg:text-[46px]">
+            <h2 className="heading-gradient font-display text-[1.75rem] font-bold leading-[1.06] tracking-[-0.03em] sm:text-4xl lg:text-[46px]">
               Websites and apps, built around you.
             </h2>
-            <p className="body-copy mt-4 text-[15px] leading-[1.65] sm:text-base lg:text-[17px]">
+            <p className="body-copy mt-3 text-[14px] leading-[1.65] sm:mt-4 sm:text-base lg:text-[17px]">
               Business sites, online stores, portals, custom software, SaaS,
               mobile apps and PWAs.
             </p>
@@ -698,16 +688,16 @@ function ScrollSequenceStage() {
         {/* Story Beat 3 (40-65%): Right */}
         <motion.div
           style={{ opacity: beat3Opacity, x: beat3X }}
-          className="pointer-events-none absolute inset-0 z-10 flex items-end justify-end px-6 pb-16 text-left sm:px-10 md:items-center md:pb-0 md:text-right lg:px-16 xl:px-24"
+          className="pointer-events-none absolute inset-0 z-10 flex items-end justify-start px-5 pb-[max(3.75rem,calc(env(safe-area-inset-bottom)+2.5rem))] text-left sm:px-10 md:items-center md:justify-end md:pb-0 md:text-right lg:px-14 xl:px-24"
         >
-          <div className="max-w-md md:max-w-[330px] lg:max-w-[380px]">
-            <p className="mb-3 font-display text-[11px] font-medium uppercase tracking-[0.26em] text-[#F5C64F]">
+          <div className="max-w-md md:max-w-[330px] lg:max-w-[390px]">
+            <p className="mb-2.5 font-display text-[11px] font-medium uppercase tracking-[0.26em] text-[#F5C64F] sm:mb-3">
               02 · Automation
             </p>
-            <h2 className="heading-gradient font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-4xl lg:text-[46px]">
+            <h2 className="heading-gradient font-display text-[1.75rem] font-bold leading-[1.06] tracking-[-0.03em] sm:text-4xl lg:text-[46px]">
               Systems that save you time.
             </h2>
-            <p className="body-copy mt-4 text-[15px] leading-[1.65] sm:text-base lg:text-[17px]">
+            <p className="body-copy mt-3 text-[14px] leading-[1.65] sm:mt-4 sm:text-base lg:text-[17px]">
               AI chatbots, document search, workflow automation, dashboards,
               APIs and IoT.
             </p>
@@ -717,16 +707,16 @@ function ScrollSequenceStage() {
         {/* Story Beat 4 (65-85%): Left, fully exploded */}
         <motion.div
           style={{ opacity: beat4Opacity, x: beat4X }}
-          className="pointer-events-none absolute inset-0 z-10 flex items-end px-6 pb-16 sm:px-10 md:items-center md:pb-0 lg:px-16 xl:px-24"
+          className="pointer-events-none absolute inset-0 z-10 flex items-end px-5 pb-[max(3.75rem,calc(env(safe-area-inset-bottom)+2.5rem))] sm:px-10 md:items-center md:pb-0 lg:px-14 xl:px-24"
         >
           <div className="max-w-md md:max-w-[330px] lg:max-w-[390px]">
-            <p className="mb-3 font-display text-[11px] font-medium uppercase tracking-[0.26em] text-[#F5C64F]">
+            <p className="mb-2.5 font-display text-[11px] font-medium uppercase tracking-[0.26em] text-[#F5C64F] sm:mb-3">
               03 · Operations
             </p>
-            <h2 className="heading-gradient font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-4xl lg:text-[46px]">
+            <h2 className="heading-gradient font-display text-[1.75rem] font-bold leading-[1.06] tracking-[-0.03em] sm:text-4xl lg:text-[46px]">
               Secure and supported.
             </h2>
-            <p className="body-copy mt-4 text-[15px] leading-[1.65] sm:text-base lg:text-[17px]">
+            <p className="body-copy mt-3 text-[14px] leading-[1.65] sm:mt-4 sm:text-base lg:text-[17px]">
               Vulnerability assessments within written scope, cloud and DevOps,
               backups and IT support.
             </p>
@@ -740,24 +730,24 @@ function ScrollSequenceStage() {
             y: beat5Y,
             pointerEvents: beat5Pointer,
           }}
-          className="absolute inset-x-0 bottom-10 z-20 flex flex-col items-center px-6 text-center sm:bottom-12 lg:bottom-14"
+          className="absolute inset-x-0 bottom-[max(1.75rem,calc(env(safe-area-inset-bottom)+1rem))] z-20 flex flex-col items-center px-4 text-center sm:bottom-12 sm:px-6 lg:bottom-14"
         >
-          <div className="mx-auto max-w-2xl rounded-3xl px-6 py-4 backdrop-blur-[2px]">
-            <h2 className="heading-gradient font-display text-3xl font-bold leading-[1.04] tracking-[-0.03em] sm:text-5xl lg:text-[52px]">
+          <div className="mx-auto w-full max-w-2xl rounded-[28px] border border-white/[0.08] bg-[#141517]/55 px-5 py-5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md sm:w-auto sm:px-8 sm:py-6">
+            <h2 className="heading-gradient font-display text-[1.75rem] font-bold leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-[52px]">
               Tell us what you need built.
             </h2>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
+            <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:mt-6 sm:flex-row sm:gap-4">
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-gold rounded-full px-7 py-3 text-sm sm:px-8 sm:py-3.5"
+                className="btn-gold min-h-[46px] w-full max-w-[280px] rounded-full px-7 py-3 text-sm sm:w-auto sm:max-w-none sm:px-8 sm:py-3.5"
               >
                 Chat on WhatsApp
               </a>
               <Link
                 href="/#projects"
-                className="btn-gradient-border rounded-full px-7 py-3 text-sm font-medium sm:px-8 sm:py-3.5"
+                className="btn-gradient-border min-h-[46px] w-full max-w-[280px] rounded-full px-7 py-3 text-sm font-medium sm:w-auto sm:max-w-none sm:px-8 sm:py-3.5"
               >
                 See our projects
               </Link>
@@ -765,10 +755,10 @@ function ScrollSequenceStage() {
           </div>
         </motion.div>
 
-        {/* Subtle chapter counter */}
+        {/* Subtle chapter counter pill */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-5 bottom-4 z-10 hidden items-center gap-1.5 font-display text-[11px] tracking-[0.2em] text-white/40 sm:flex lg:right-10"
+          className="pointer-events-none absolute right-4 bottom-4 z-10 flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#0e0f11]/65 px-2.5 py-1 font-display text-[10.5px] tracking-[0.18em] text-white/45 backdrop-blur-md sm:right-6 sm:bottom-5 sm:px-3 sm:text-[11px] lg:right-10"
         >
           <span ref={chapterRef} className="text-[#FFE3A0]">
             01
