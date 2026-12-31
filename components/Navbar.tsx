@@ -13,7 +13,7 @@ const ISLAND_SPRING = {
   mass: 0.85,
 } as const;
 
-const SECTION_IDS = ["projects", "services", "process", "contact"] as const;
+const SECTION_IDS = ["services", "projects", "process", "contact"] as const;
 
 export default function Navbar() {
   const pathname = usePathname();

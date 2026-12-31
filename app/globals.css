@@ -227,8 +227,8 @@ h1, h2, h3, h4, .font-display {
 
 @media (max-width: 767px) {
   .canvas-edge-mask {
-    mask-image: radial-gradient(ellipse 95% 84% at 50% 50%, #000 54%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 95% 84% at 50% 50%, #000 54%, transparent 100%);
+    mask-image: radial-gradient(ellipse 78% 68% at 50% 50%, #000 38%, transparent 94%);
+    -webkit-mask-image: radial-gradient(ellipse 78% 68% at 50% 50%, #000 38%, transparent 94%);
   }
 }
 

@@ -15,144 +15,10 @@ const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
 export default function LandingSections() {
   return (
     <>
-      {/* PROJECTS SECTION — One large uncropped row each */}
-      <section
-        id="projects"
-        className="relative overflow-x-clip border-t border-white/8 bg-[#1B1C1E] py-20 sm:py-28 lg:py-36"
-      >
-        {/* Anchor alias for legacy /#products links */}
-        <span id="products" className="sr-only" aria-hidden="true" />
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 alignment-grid opacity-45"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[520px] radial-warm opacity-75"
-        />
-
-        <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.7, ease: REVEAL_EASE }}
-            className="mb-12 max-w-2xl sm:mb-20"
-          >
-            <p className="font-display text-xs font-medium uppercase tracking-[0.26em] text-[#F5C64F]">
-              Projects
-            </p>
-            <h2 className="heading-gradient mt-3 font-display text-3xl font-bold leading-[1.04] tracking-[-0.035em] sm:mt-4 sm:text-5xl lg:text-6xl">
-              Selected work.
-            </h2>
-            <p className="body-copy mt-4 text-[15px] leading-relaxed sm:mt-5 sm:text-[17px]">
-              Real software platforms built for logistics, fashion retail and hospitality.
-            </p>
-          </motion.div>
-
-          <div className="divide-y divide-white/8 border-y border-white/8">
-            {PROJECTS.map((project, index) => {
-              const reversed = index % 2 === 1;
-              return (
-                <motion.article
-                  key={project.slug}
-                  initial={{ opacity: 0, y: 32 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: "some" }}
-                  transition={{ duration: 0.75, ease: REVEAL_EASE }}
-                  className="group grid items-center gap-8 py-12 sm:gap-10 sm:py-18 lg:grid-cols-12 lg:gap-14 lg:py-22"
-                >
-                  {/* Copy column */}
-                  <div
-                    className={`lg:col-span-5 ${
-                      reversed ? "lg:order-2 lg:pl-6" : "lg:pr-6"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3 text-[11px] tracking-[0.2em] sm:text-xs sm:tracking-[0.22em]">
-                      <span className="font-display font-semibold text-[#F5C64F]">
-                        {project.number}
-                      </span>
-                      <span className="h-px w-7 bg-white/15 sm:w-8" aria-hidden="true" />
-                      <span className="uppercase text-white/50">
-                        {project.category}
-                      </span>
-                    </div>
-
-                    <h3 className="heading-gradient mt-4 font-display text-3xl font-bold leading-[1.06] tracking-[-0.03em] sm:mt-5 sm:text-4xl lg:text-5xl">
-                      {project.title}
-                    </h3>
-
-                    <p className="body-copy mt-3.5 max-w-md text-[15px] leading-[1.7] sm:mt-5 sm:text-[17px]">
-                      {project.summary}
-                    </p>
-
-                    <div className="mt-5 flex flex-wrap gap-1.5 sm:mt-6 sm:gap-2">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full border border-white/10 bg-[#242527]/70 px-2.5 py-1 text-[11.5px] text-white/70 sm:px-3 sm:text-xs"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="mt-7 sm:mt-9">
-                      <Link
-                        href={project.href}
-                        className="btn-gradient-border group/btn min-h-[46px] w-full rounded-full px-6 py-3 text-sm font-medium sm:w-auto"
-                      >
-                        <span>View {project.title}</span>
-                        <span
-                          aria-hidden="true"
-                          className="transition-transform duration-300 group-hover/btn:translate-x-1"
-                        >
-                          →
-                        </span>
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Screenshot column — always uncropped */}
-                  <div
-                    className={`lg:col-span-7 ${reversed ? "lg:order-1" : ""}`}
-                  >
-                    <Link
-                      href={project.href}
-                      aria-label={`Open ${project.title} project page`}
-                      className="surface-card block overflow-hidden rounded-2xl p-2.5 sm:rounded-3xl sm:p-5 lg:p-6"
-                    >
-                      <div className="flex items-center justify-center overflow-hidden rounded-xl bg-[#161719] p-2 sm:p-4">
-                        <img
-                          src={project.image}
-                          alt={project.imageAlt}
-                          width={project.imageWidth}
-                          height={project.imageHeight}
-                          loading="lazy"
-                          decoding="async"
-                          className={`block h-auto w-full rounded-lg object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015] ${
-                            project.orientation === "portrait"
-                              ? "max-w-[380px] sm:max-w-[440px]"
-                              : project.orientation === "square"
-                              ? "max-w-[560px]"
-                              : "max-w-full"
-                          }`}
-                        />
-                      </div>
-                    </Link>
-                  </div>
-                </motion.article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       {/* SERVICES SECTION — Clean architectural list */}
       <section
         id="services"
-        className="cv-auto relative overflow-x-clip border-t border-white/8 bg-[#242527] py-20 sm:py-28 lg:py-36"
+        className="cv-auto relative overflow-x-clip border-t border-white/8 bg-[#1B1C1E] py-20 sm:py-28 lg:py-36"
       >
         <div
           aria-hidden="true"
@@ -212,6 +78,125 @@ export default function LandingSections() {
               </motion.li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* PROJECTS SECTION — Compact 3-column grid */}
+      <section
+        id="projects"
+        className="relative overflow-x-clip border-t border-white/8 bg-[#242527] py-16 sm:py-20 lg:py-24"
+      >
+        {/* Anchor alias for legacy /#products links */}
+        <span id="products" className="sr-only" aria-hidden="true" />
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 alignment-grid opacity-35"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[400px] radial-warm opacity-65"
+        />
+
+        <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.65, ease: REVEAL_EASE }}
+            className="mb-10 flex flex-col justify-between gap-4 sm:mb-12 md:flex-row md:items-end"
+          >
+            <div>
+              <p className="font-display text-xs font-medium uppercase tracking-[0.26em] text-[#F5C64F]">
+                Projects
+              </p>
+              <h2 className="heading-gradient mt-2.5 font-display text-2xl font-bold leading-[1.06] tracking-[-0.03em] sm:text-4xl lg:text-5xl">
+                Selected work.
+              </h2>
+            </div>
+            <p className="body-copy max-w-sm text-[14.5px] leading-relaxed sm:text-[15.5px]">
+              Real software platforms built for logistics, fashion retail and hospitality.
+            </p>
+          </motion.div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {PROJECTS.map((project, index) => (
+              <motion.article
+                key={project.slug}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{
+                  duration: 0.6,
+                  delay: index * 0.06,
+                  ease: REVEAL_EASE,
+                }}
+                className="surface-card group flex flex-col justify-between overflow-hidden rounded-2xl p-4 sm:p-5"
+              >
+                <div>
+                  <Link
+                    href={project.href}
+                    aria-label={`Open ${project.title} project page`}
+                    className="flex h-44 items-center justify-center overflow-hidden rounded-xl bg-[#161719] p-2.5 sm:h-48"
+                  >
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt}
+                      width={project.imageWidth}
+                      height={project.imageHeight}
+                      loading="lazy"
+                      decoding="async"
+                      className="block h-full w-auto max-w-full rounded-md object-contain transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+                    />
+                  </Link>
+
+                  <div className="mt-4 flex items-center gap-2.5 text-[11px] tracking-[0.18em]">
+                    <span className="font-display font-semibold text-[#F5C64F]">
+                      {project.number}
+                    </span>
+                    <span className="h-px w-5 bg-white/15" aria-hidden="true" />
+                    <span className="truncate uppercase text-white/50">
+                      {project.category}
+                    </span>
+                  </div>
+
+                  <h3 className="heading-gradient mt-2 font-display text-xl font-bold leading-[1.12] tracking-[-0.02em] sm:text-2xl">
+                    {project.title}
+                  </h3>
+
+                  <p className="body-copy mt-2 text-[13.5px] leading-relaxed sm:text-sm">
+                    {project.summary}
+                  </p>
+
+                  <div className="mt-3.5 flex flex-wrap gap-1.5">
+                    {project.tags.slice(0, 4).map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-white/10 bg-[#1B1C1E]/70 px-2.5 py-0.5 text-[11px] text-white/68"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-5 border-t border-white/8 pt-3.5">
+                  <Link
+                    href={project.href}
+                    className="group/btn inline-flex items-center gap-2 text-xs font-medium tracking-wide text-[#F5C64F] transition-colors hover:text-[#FFE3A0]"
+                  >
+                    <span>View {project.title}</span>
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform duration-300 group-hover/btn:translate-x-1"
+                    >
+                      →
+                    </span>
+                  </Link>
+                </div>
+              </motion.article>
+            ))}
+          </div>
         </div>
       </section>
 

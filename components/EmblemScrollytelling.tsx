@@ -147,6 +147,19 @@ function drawFrame(
   const dy = (height - drawH) / 2 + height * offsetY;
 
   ctx.drawImage(img, dx, dy, drawW, drawH);
+
+  // Feather the exact drawn image bounds to transparent so edges never show a seam
+  ctx.save();
+  ctx.globalCompositeOperation = "destination-in";
+  ctx.translate(dx + drawW * 0.5, dy + drawH * 0.5);
+  ctx.scale(Math.max(1, drawW * 0.5), Math.max(1, drawH * 0.5));
+  const maskGrad = ctx.createRadialGradient(0, 0, 0.44, 0, 0, 0.98);
+  maskGrad.addColorStop(0, "rgba(0,0,0,1)");
+  maskGrad.addColorStop(0.68, "rgba(0,0,0,0.82)");
+  maskGrad.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = maskGrad;
+  ctx.fillRect(-1.1, -1.1, 2.2, 2.2);
+  ctx.restore();
 }
 
 function getNearestLoadedFrame(
@@ -697,7 +710,7 @@ function ScrollSequenceStage() {
                 alt="Assembled gold XYRON X emblem"
                 fetchPriority="high"
                 decoding="sync"
-                className="h-[82vh] w-auto max-w-[114vw] object-contain canvas-edge-mask md:h-[98vh] md:max-w-none"
+                className="h-[82vh] w-auto max-w-[114vw] object-contain canvas-edge-mask mix-blend-lighten md:h-[98vh] md:max-w-none"
               />
             </picture>
           </div>
@@ -708,7 +721,7 @@ function ScrollSequenceStage() {
           ref={canvasRef}
           aria-label="Animated gold XYRON emblem separating into layered precision plates and reassembling on scroll"
           role="img"
-          className="absolute inset-0 h-full w-full canvas-edge-mask"
+          className="absolute inset-0 h-full w-full canvas-edge-mask mix-blend-lighten"
           style={{
             opacity: firstFrameReady ? 1 : 0,
             transition: "opacity 350ms ease",

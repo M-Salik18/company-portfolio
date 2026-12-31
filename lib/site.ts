@@ -157,8 +157,8 @@ export const PROCESS_STEPS: ProcessStep[] = [
 ];
 
 export const NAV_LINKS = [
-  { label: "Projects", href: "/#projects" },
   { label: "Services", href: "/#services" },
+  { label: "Projects", href: "/#projects" },
   { label: "Process", href: "/#process" },
   { label: "Contact", href: "/#contact" },
 ] as const;
