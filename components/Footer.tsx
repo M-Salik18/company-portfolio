@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BRAND } from "@/lib/site";
+import SocialLinks from "@/components/SocialLinks";
 
 export default function Footer() {
   return (
@@ -19,7 +20,9 @@ export default function Footer() {
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-6 text-xs tracking-[0.04em]">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs tracking-[0.04em]">
+          <SocialLinks variant="minimal" />
+          <span className="hidden h-3 w-px bg-white/15 sm:inline-block" aria-hidden="true" />
           <a
             href={`mailto:${BRAND.email}`}
             className="transition-colors duration-300 hover:text-[#FFE3A0]"

@@ -9,6 +9,7 @@ import {
   SERVICES,
   WHATSAPP_URL,
 } from "@/lib/site";
+import SocialLinks from "@/components/SocialLinks";
 
 const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -307,6 +308,10 @@ export default function LandingSections() {
               >
                 {BRAND.email}
               </a>
+            </div>
+
+            <div className="relative z-10 mt-7 flex justify-center sm:mt-8">
+              <SocialLinks variant="pill" />
             </div>
           </motion.div>
         </div>

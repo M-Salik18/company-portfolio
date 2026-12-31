@@ -5,6 +5,21 @@ export const BRAND = {
   whatsappMessage: "Hi XYRON, I would like to discuss a project.",
 } as const;
 
+export const SOCIAL_LINKS = [
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/xyron.lk",
+  },
+  {
+    name: "Facebook",
+    href: "https://web.facebook.com/profile.php?id=61595296946241",
+  },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/company/xyron-lk/",
+  },
+] as const;
+
 export const WHATSAPP_URL = `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(
   BRAND.whatsappMessage
 )}`;
