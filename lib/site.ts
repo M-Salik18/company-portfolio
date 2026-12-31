@@ -202,8 +202,8 @@ export function getSequenceFrameUrl(index: number, isMobile: boolean): string {
 
 export const GLOBE_CONFIG = {
   totalFrames: 96,
-  dir: "/images/globe",
-  firstFrame: "/images/globe/ezgif-frame-001.jpg",
+  dir: "/Images/globe",
+  firstFrame: "/Images/globe/ezgif-frame-001.jpg",
 } as const;
 
 export function getGlobeFrameUrl(index: number): string {
