@@ -10,6 +10,7 @@ import {
   WHATSAPP_URL,
 } from "@/lib/site";
 import SocialLinks from "@/components/SocialLinks";
+import GlobeScrollytelling from "@/components/GlobeScrollytelling";
 
 const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -260,10 +261,13 @@ export default function LandingSections() {
         </div>
       </section>
 
+      {/* GLOBAL NETWORK (Scrollable Globe Sequence) */}
+      <GlobeScrollytelling />
+
       {/* CONTACT SECTION */}
       <section
         id="contact"
-        className="cv-auto relative overflow-x-clip border-t border-white/8 bg-[#1B1C1E] py-20 sm:py-28 lg:py-36"
+        className="cv-auto relative overflow-x-clip border-t border-white/8 bg-[#242527] py-20 sm:py-28 lg:py-36"
       >
         <div
           aria-hidden="true"

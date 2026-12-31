@@ -199,3 +199,18 @@ export function getSequenceFrameUrl(index: number, isMobile: boolean): string {
     : SEQUENCE_CONFIG.desktopDir;
   return `${dir}/frame-${padded}.webp`;
 }
+
+export const GLOBE_CONFIG = {
+  totalFrames: 96,
+  dir: "/images/globe",
+  firstFrame: "/images/globe/ezgif-frame-001.jpg",
+} as const;
+
+export function getGlobeFrameUrl(index: number): string {
+  const clamped = Math.max(
+    1,
+    Math.min(GLOBE_CONFIG.totalFrames, Math.round(index))
+  );
+  const padded = String(clamped).padStart(3, "0");
+  return `${GLOBE_CONFIG.dir}/ezgif-frame-${padded}.jpg`;
+}
