@@ -856,22 +856,22 @@ function ScrollSequenceStage() {
           }}
           className="absolute inset-x-0 bottom-[max(1.75rem,calc(env(safe-area-inset-bottom)+1rem))] z-20 flex flex-col items-center px-4 text-center sm:bottom-12 sm:px-6 lg:bottom-14"
         >
-          <div className="mx-auto w-full max-w-2xl rounded-[28px] border border-white/[0.08] bg-[#141517]/74 px-5 py-5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] backdrop-blur-sm sm:w-auto sm:px-8 sm:py-6">
-            <h2 className="heading-gradient font-display text-[1.75rem] font-bold leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-[52px]">
+          <div className="mx-auto w-full max-w-md rounded-2xl border border-white/[0.08] bg-[#141517]/74 px-4 py-3.5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] backdrop-blur-sm sm:w-auto sm:max-w-lg sm:rounded-[20px] sm:px-6 sm:py-4">
+            <h2 className="heading-gradient font-display text-xl font-bold leading-[1.08] tracking-[-0.025em] sm:text-2xl lg:text-[28px]">
               Tell us what you need built.
             </h2>
-            <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:mt-6 sm:flex-row sm:gap-4">
+            <div className="mt-3.5 flex flex-col items-center justify-center gap-2.5 sm:mt-4 sm:flex-row sm:gap-3">
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-gold min-h-[46px] w-full max-w-[280px] rounded-full px-7 py-3 text-sm sm:w-auto sm:max-w-none sm:px-8 sm:py-3.5"
+                className="btn-gold min-h-[38px] w-full max-w-[230px] rounded-full px-5 py-2 text-xs sm:min-h-[40px] sm:w-auto sm:max-w-none sm:px-6 sm:py-2.5 sm:text-[13px]"
               >
                 Chat on WhatsApp
               </a>
               <Link
                 href="/#projects"
-                className="btn-gradient-border min-h-[46px] w-full max-w-[280px] rounded-full px-7 py-3 text-sm font-medium sm:w-auto sm:max-w-none sm:px-8 sm:py-3.5"
+                className="btn-gradient-border min-h-[38px] w-full max-w-[230px] rounded-full px-5 py-2 text-xs font-medium sm:min-h-[40px] sm:w-auto sm:max-w-none sm:px-6 sm:py-2.5 sm:text-[13px]"
               >
                 See our projects
               </Link>
