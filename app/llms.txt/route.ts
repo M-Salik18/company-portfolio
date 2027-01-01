@@ -1,3 +1,4 @@
+import { BLOG_POSTS } from "@/lib/blog";
 import { SERVICE_DETAILS } from "@/lib/services-data";
 import { BRAND, PROJECTS, SITE_URL, SOCIAL_LINKS, WHATSAPP_URL } from "@/lib/site";
 
@@ -7,14 +8,16 @@ function markdownLink(label: string, url: string): string {
 
 export function GET() {
   const serviceLinks = SERVICE_DETAILS.map(
-    (service) => `- ${markdownLink(service.name, `${SITE_URL}/#services`)}: ${service.seoDescription}`
+    (service) => `- ${markdownLink(service.name, `${SITE_URL}/services/${service.slug}`)}: ${service.seoDescription}`
   );
   const projectLinks = PROJECTS.map(
     (project) => `- ${markdownLink(project.title, `${SITE_URL}${project.href}`)}: ${project.summary}`
   );
   const faqItems = SERVICE_DETAILS.flatMap((service) => service.faqs)
-    .slice(0, 8)
     .map((faq) => `- **${faq.question}** ${faq.answer}`);
+  const articleLinks = BLOG_POSTS.map(
+    (post) => `- ${markdownLink(post.title, `${SITE_URL}/articles/${post.slug}`)}: ${post.description}`
+  );
   const socialLinks = SOCIAL_LINKS.map(
     (profile) => `- ${markdownLink(profile.name, profile.href)}`
   );
@@ -32,9 +35,12 @@ export function GET() {
     "## Projects and case studies",
     ...projectLinks,
     "",
+    "## Published articles",
+    ...articleLinks,
+    "",
     "## About and contact",
-    `- ${markdownLink("Xyron services overview", `${SITE_URL}/#services`)}`,
-    `- ${markdownLink("Contact Xyron", `${SITE_URL}/#contact`)}`,
+    `- ${markdownLink("About Xyron", `${SITE_URL}/about`)}`,
+    `- ${markdownLink("Contact Xyron", `${SITE_URL}/contact`)}`,
     `- Email: ${BRAND.email}`,
     `- WhatsApp: ${WHATSAPP_URL}`,
     "",
@@ -45,6 +51,8 @@ export function GET() {
     ...faqItems,
     "",
     `## Search names\nXyron is the official brand name. Xyron Tech is an alternate search term. The official domain is xyron.lk.`,
+    "",
+    `Full content reference: ${SITE_URL}/llms-full.txt`,
     "",
   ].join("\n");
 

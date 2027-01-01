@@ -44,7 +44,7 @@ export default function HomePage() {
     serviceJsonLd({
       name: service.name,
       description: service.seoDescription,
-      path: "/#services",
+      path: `/services/${service.slug}`,
       serviceType: service.name,
     })
   );
