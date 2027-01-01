@@ -90,19 +90,19 @@ function getNearestLoadedFrame(
 
 const GLOBE_BEATS = [
   {
-    eyebrow: "01 · Global Reach",
-    title: "A connected network across the globe.",
-    body: "Engineering teams, cloud infrastructure and clients linked across regions without borders.",
+    eyebrow: "01 · Service Area",
+    title: "Digital services for local and international businesses.",
+    body: "Xyron serves businesses in Sri Lanka and internationally across software, design, automation, security, and IT.",
   },
   {
-    eyebrow: "02 · Distributed Delivery",
-    title: "Built for teams everywhere.",
-    body: "From Sri Lanka to global markets — cloud-native platforms, logistics and round-the-clock support.",
+    eyebrow: "02 · Cloud & Delivery",
+    title: "Technology that can reach distributed users.",
+    body: "Cloud environments, edge delivery, integrations, and connected business systems are part of Xyron's published capabilities.",
   },
   {
-    eyebrow: "03 · Worldwide Scale",
-    title: "One network. Any timezone.",
-    body: "Resilient deployments, edge routing and real-time operations wherever your users are.",
+    eyebrow: "03 · Collaboration",
+    title: "Project relationships start with clear scope.",
+    body: "Xyron does not currently publish a list of named collaborators or network members. Partnership details can be discussed directly.",
   },
 ] as const;
 
@@ -305,16 +305,16 @@ export default function GlobeScrollytelling() {
     return (
       <section
         id="network"
-        aria-label="Xyron Global Network"
+        aria-label="Xyron international service area"
         className="relative overflow-x-clip border-t border-white/8 bg-[#1B1C1E] py-20 sm:py-28"
       >
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
           <div className="mx-auto max-w-xl text-center">
             <p className="font-display text-xs font-medium uppercase tracking-[0.26em] text-[#F5C64F]">
-              Global Network
+              International Service Area
             </p>
             <h2 className="heading-gradient mt-3 font-display text-3xl font-bold tracking-[-0.03em] sm:text-5xl">
-              A connected network across the globe.
+              Serving businesses across borders.
             </h2>
           </div>
 
@@ -348,7 +348,7 @@ export default function GlobeScrollytelling() {
     <section
       id="network"
       ref={sectionRef}
-      aria-label="Xyron Global Network"
+      aria-label="Xyron international service area"
       className="relative h-[300vh] w-full border-t border-white/8 bg-[#1B1C1E]"
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#1B1C1E]">
@@ -376,7 +376,7 @@ export default function GlobeScrollytelling() {
         {/* Scroll-linked globe canvas */}
         <canvas
           ref={canvasRef}
-          aria-label="Interactive rotating globe showing Xyron's worldwide network"
+          aria-label="Interactive rotating globe illustrating Xyron's international service area"
           role="img"
           className="absolute inset-0 h-full w-full canvas-edge-mask mix-blend-lighten"
           style={{
@@ -465,7 +465,7 @@ export default function GlobeScrollytelling() {
           className="pointer-events-none absolute right-4 bottom-4 z-10 flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#0e0f11]/65 px-3 py-1 font-display text-[10.5px] tracking-[0.18em] text-white/50 backdrop-blur-md sm:right-6 sm:bottom-5 sm:text-[11px] lg:right-10"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-[#F5C64F]" />
-          <span>GLOBAL NETWORK · 0{activeBeat + 1} / 03</span>
+          <span>INTERNATIONAL · 0{activeBeat + 1} / 03</span>
         </div>
 
         {/* Hairline scroll progress */}

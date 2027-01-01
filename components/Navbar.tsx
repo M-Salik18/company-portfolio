@@ -13,7 +13,23 @@ const ISLAND_SPRING = {
   mass: 0.85,
 } as const;
 
-const SECTION_IDS = ["services", "projects", "process", "contact"] as const;
+const SECTION_IDS = [
+  "about",
+  "services",
+  "solutions",
+  "industries",
+  "projects",
+  "network",
+  "why-xyron",
+  "process",
+  "technologies",
+  "testimonials",
+  "faq",
+  "contact",
+] as const;
+const DESKTOP_NAV_LINKS = NAV_LINKS.filter(({ label }) =>
+  ["About", "Services", "Projects", "Contact"].includes(label)
+);
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -186,7 +202,7 @@ export default function Navbar() {
 
           {/* Center: Recessed Pill Link Track with Gliding Active Indicator */}
           <div className="relative flex items-center gap-0.5 rounded-full bg-white/[0.03] p-1 ring-1 ring-inset ring-white/[0.05]">
-            {NAV_LINKS.map((link) => {
+            {DESKTOP_NAV_LINKS.map((link) => {
               const sectionKey = link.href.replace("/#", "");
               const isActive = activeSection === sectionKey;
               return (
@@ -399,8 +415,8 @@ export default function Navbar() {
                   </button>
                 </div>
 
-                {/* 2x2 Thumb-friendly Nav Grid */}
-                <div className="grid grid-cols-2 gap-2">
+                {/* Thumb-friendly section navigation */}
+                <div className="grid max-h-[48vh] grid-cols-2 gap-2 overflow-y-auto">
                   {NAV_LINKS.map((link, idx) => {
                     const sectionKey = link.href.replace("/#", "");
                     const isActive = activeSection === sectionKey;

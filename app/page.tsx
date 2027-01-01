@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import EmblemScrollytelling from "@/components/EmblemScrollytelling";
 import LandingSections from "@/components/LandingSections";
 import Footer from "@/components/Footer";
-import { serviceJsonLd, webPageJsonLd } from "@/lib/seo";
+import { faqJsonLd, serviceJsonLd, webPageJsonLd } from "@/lib/seo";
 import { SERVICE_DETAILS } from "@/lib/services-data";
 import { SITE_URL } from "@/lib/site";
 
@@ -48,6 +48,8 @@ export default function HomePage() {
       serviceType: service.name,
     })
   );
+  const homepageFaqs = SERVICE_DETAILS.flatMap((service) => service.faqs).slice(0, 6);
+  const faqSchema = faqJsonLd(homepageFaqs);
 
   return (
     <div className="min-h-screen bg-[#1B1C1E] text-white">
@@ -62,6 +64,10 @@ export default function HomePage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
       ))}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <Navbar />
       <main id="main-content">
         <EmblemScrollytelling />

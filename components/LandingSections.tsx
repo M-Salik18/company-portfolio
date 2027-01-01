@@ -9,14 +9,39 @@ import {
   SERVICES,
   WHATSAPP_URL,
 } from "@/lib/site";
+import { SERVICE_DETAILS } from "@/lib/services-data";
 import SocialLinks from "@/components/SocialLinks";
 import GlobeScrollytelling from "@/components/GlobeScrollytelling";
 
 const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function LandingSections() {
+  const technologies = [...new Set(SERVICE_DETAILS.flatMap((service) => service.techStack))];
+  const faqs = SERVICE_DETAILS.flatMap((service) => service.faqs).slice(0, 6);
+
   return (
     <>
+      <section
+        id="about"
+        className="relative overflow-hidden border-t border-white/8 bg-[#242527] py-20 sm:py-28 lg:py-36"
+      >
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 alignment-grid opacity-35" />
+        <div className="relative mx-auto grid max-w-[1400px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
+          <div className="lg:col-span-5">
+            <p className="font-display text-xs font-medium uppercase tracking-[0.26em] text-[#F5C64F]">About Xyron</p>
+            <h2 className="heading-gradient mt-3 font-display text-3xl font-bold leading-tight sm:text-5xl">Digital solutions for businesses.</h2>
+          </div>
+          <div className="lg:col-span-7 lg:pt-8">
+            <p className="body-copy text-lg leading-relaxed">{BRAND.description}</p>
+            <p className="body-copy mt-5 leading-relaxed">Xyron works with businesses in Sri Lanka and internationally across software, design, automation, cybersecurity, cloud, and IT support. Project goals and scope are discussed directly before work begins.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/about" className="btn-gradient-border rounded-full px-5 py-2.5 text-sm">About Xyron</Link>
+              <Link href="/contact" className="text-sm font-medium text-[#FFE3A0] hover:text-white">Talk to Xyron →</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* SERVICES SECTION — Clean architectural list */}
       <section
         id="services"
@@ -29,7 +54,7 @@ export default function LandingSections() {
 
         <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.7, ease: REVEAL_EASE }}
@@ -52,7 +77,7 @@ export default function LandingSections() {
             {SERVICES.map((service, idx) => (
               <motion.li
                 key={service.number}
-                initial={{ opacity: 0, y: 18 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: "some" }}
                 transition={{
@@ -71,7 +96,9 @@ export default function LandingSections() {
                     {service.number}
                   </span>
                   <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-white transition-colors duration-300 group-hover:text-[#FFE3A0] sm:text-2xl md:col-span-5 md:text-[26px]">
-                    {service.title}
+                    <Link href={`/services/${service.slug}`} className="focus-visible:text-[#FFE3A0]">
+                      {service.title}
+                    </Link>
                   </h3>
                 </div>
                 <p className="body-copy pl-8 text-[14.5px] leading-relaxed sm:text-[15.5px] md:col-span-6 md:pl-0 md:text-base">
@@ -80,6 +107,49 @@ export default function LandingSections() {
               </motion.li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section id="solutions" className="border-t border-white/8 bg-[#1B1C1E] py-20 sm:py-28 lg:py-32">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+          <p className="font-display text-xs font-medium uppercase tracking-[0.26em] text-[#F5C64F]">Solutions</p>
+          <h2 className="heading-gradient mt-3 max-w-3xl font-display text-3xl font-bold leading-tight sm:text-5xl">Technology shaped around business needs.</h2>
+          <div className="mt-9 grid gap-5 md:grid-cols-3">
+            {[
+              ["Digital products", "Websites, mobile applications, portals, and custom software for customer and operational workflows.", "/services/web-development"],
+              ["Connected operations", "Integrations, AI-assisted workflows, and automation scoped to repetitive business processes.", "/services/ai-automation"],
+              ["Reliable foundations", "Security assessments within written scope, cloud delivery, and ongoing IT support.", "/services/cybersecurity"],
+            ].map(([title, description, href], index) => (
+              <motion.article key={title} initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: "some" }} transition={{ duration: 0.55, delay: index * 0.07, ease: REVEAL_EASE }} className="border-t border-[#F5C64F]/40 py-5">
+                <h3 className="font-display text-xl font-semibold text-white">{title}</h3>
+                <p className="body-copy mt-3 leading-relaxed">{description}</p>
+                <Link href={href} className="mt-4 inline-block text-sm text-[#FFE3A0] hover:text-white">Explore capability →</Link>
+              </motion.article>
+            ))}
+          </div>
+          <Link href="/solutions" className="mt-5 inline-block text-sm text-white/60 hover:text-[#FFE3A0]">Explore business solutions →</Link>
+        </div>
+      </section>
+
+      <section id="industries" className="border-t border-white/8 bg-[#242527] py-20 sm:py-28">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+          <p className="font-display text-xs font-medium uppercase tracking-[0.26em] text-[#F5C64F]">Industries</p>
+          <h2 className="heading-gradient mt-3 max-w-3xl font-display text-3xl font-bold leading-tight sm:text-5xl">Built around the work people need to do.</h2>
+          <p className="body-copy mt-4 max-w-2xl leading-relaxed">These examples reflect Xyron’s published capabilities and project portfolio, not exclusive industry specializations.</p>
+          <div className="mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["Retail & e-commerce", "Storefronts, product journeys, and connected commerce."],
+              ["Hospitality", "Ordering, reservations, and kitchen workflows."],
+              ["Logistics", "Route planning, delivery tracking, and operational data."],
+              ["Startups & SMEs", "Web products, custom systems, automation, and IT support."],
+            ].map(([title, description], index) => (
+              <motion.article key={title} initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: "some" }} transition={{ duration: 0.5, delay: index * 0.06, ease: REVEAL_EASE }} className="border-b border-white/10 py-5">
+                <h3 className="font-display text-lg font-semibold">{title}</h3>
+                <p className="body-copy mt-2 text-sm leading-relaxed">{description}</p>
+              </motion.article>
+            ))}
+          </div>
+          <Link href="/industries" className="mt-6 inline-block text-sm text-[#FFE3A0] hover:text-white">Industry use cases →</Link>
         </div>
       </section>
 
@@ -102,7 +172,7 @@ export default function LandingSections() {
 
         <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.65, ease: REVEAL_EASE }}
@@ -125,7 +195,7 @@ export default function LandingSections() {
             {PROJECTS.map((project, index) => (
               <motion.article
                 key={project.slug}
-                initial={{ opacity: 0, y: 22 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: "some" }}
                 transition={{
@@ -202,67 +272,89 @@ export default function LandingSections() {
         </div>
       </section>
 
+      {/* GLOBAL NETWORK (Scrollable Globe Sequence) */}
+      <GlobeScrollytelling />
+
+      <section id="why-xyron" className="border-t border-white/8 bg-[#242527] py-20 sm:py-28 lg:py-32">
+        <div className="mx-auto grid max-w-[1400px] gap-10 px-5 sm:px-8 lg:grid-cols-5 lg:px-12">
+          <div className="lg:col-span-2">
+            <p className="font-display text-xs font-medium uppercase tracking-[0.26em] text-[#F5C64F]">Why Xyron</p>
+            <h2 className="heading-gradient mt-3 font-display text-3xl font-bold leading-tight sm:text-5xl">Clear scope. Thoughtful engineering.</h2>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:col-span-3">
+            {[
+              ["One connected capability set", "Software, design, automation, security, cloud, and support are represented in Xyron's published services."],
+              ["Work shaped to the brief", "Requirements, constraints, and priorities are discussed before a project scope is agreed."],
+              ["Security with authorization", "Cybersecurity assessments are described as work within a pre-agreed written scope."],
+              ["Local and international", "Xyron lists Sri Lanka and worldwide businesses among its service areas."],
+            ].map(([title, description], index) => (
+              <motion.article key={title} initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: "some" }} transition={{ duration: 0.5, delay: index * 0.06, ease: REVEAL_EASE }} className="border-t border-white/12 pt-4">
+                <h3 className="font-display text-lg font-semibold">{title}</h3>
+                <p className="body-copy mt-2 text-sm leading-relaxed">{description}</p>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* PROCESS SECTION */}
-      <section
-        id="process"
-        className="cv-auto relative overflow-x-clip border-t border-white/8 bg-[#1B1C1E] py-20 sm:py-28 lg:py-36"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 alignment-grid opacity-45"
-        />
-
+      <section id="process" className="cv-auto relative overflow-x-clip border-t border-white/8 bg-[#1B1C1E] py-20 sm:py-28 lg:py-36">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 alignment-grid opacity-45" />
         <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.7, ease: REVEAL_EASE }}
-            className="mb-12 max-w-2xl sm:mb-16"
-          >
-            <p className="font-display text-xs font-medium uppercase tracking-[0.26em] text-[#F5C64F]">
-              Process
-            </p>
-            <h2 className="heading-gradient mt-3 font-display text-3xl font-bold leading-[1.04] tracking-[-0.035em] sm:mt-4 sm:text-5xl">
-              Four clear stages.
-            </h2>
+          <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: "some" }} transition={{ duration: 0.7, ease: REVEAL_EASE }} className="mb-12 max-w-2xl sm:mb-16">
+            <p className="font-display text-xs font-medium uppercase tracking-[0.26em] text-[#F5C64F]">Process</p>
+            <h2 className="heading-gradient mt-3 font-display text-3xl font-bold leading-[1.04] sm:mt-4 sm:text-5xl">Four clear stages.</h2>
           </motion.div>
-
           <div className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-[18px] right-0 left-0 hidden h-px bg-gradient-to-r from-[#F5C64F]/45 via-white/12 to-transparent lg:block"
-            />
+            <div aria-hidden="true" className="pointer-events-none absolute top-[18px] right-0 left-0 hidden h-px bg-gradient-to-r from-[#F5C64F]/45 via-white/12 to-transparent lg:block" />
             {PROCESS_STEPS.map((step, idx) => (
-              <motion.div
-                key={step.number}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{
-                  duration: 0.6,
-                  delay: idx * 0.08,
-                  ease: REVEAL_EASE,
-                }}
-                className="relative rounded-2xl border border-white/[0.06] bg-white/[0.015] p-5 sm:p-6 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0"
-              >
-                <div className="relative z-10 inline-flex h-9 items-center rounded-full border border-[#F5C64F]/35 bg-[#1B1C1E] px-3.5 font-display text-xs font-semibold tracking-[0.18em] text-[#FFE3A0]">
-                  {step.number}
-                </div>
-                <h3 className="mt-5 font-display text-xl font-semibold tracking-[-0.025em] text-white sm:text-2xl lg:mt-6">
-                  {step.title}
-                </h3>
-                <p className="body-copy mt-2.5 text-[14.5px] leading-relaxed sm:mt-3 sm:text-[15px]">
-                  {step.description}
-                </p>
+              <motion.div key={step.number} initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: "some" }} transition={{ duration: 0.6, delay: idx * 0.08, ease: REVEAL_EASE }} className="relative rounded-2xl border border-white/[0.06] bg-white/[0.015] p-5 sm:p-6 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
+                <div className="relative z-10 inline-flex h-9 items-center rounded-full border border-[#F5C64F]/35 bg-[#1B1C1E] px-3.5 font-display text-xs font-semibold text-[#FFE3A0]">{step.number}</div>
+                <h3 className="mt-5 font-display text-xl font-semibold text-white sm:text-2xl">{step.title}</h3>
+                <p className="body-copy mt-2.5 text-[14.5px] leading-relaxed sm:text-[15px]">{step.description}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* GLOBAL NETWORK (Scrollable Globe Sequence) */}
-      <GlobeScrollytelling />
+      <section id="technologies" className="border-t border-white/8 bg-[#242527] py-20 sm:py-24">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+          <p className="font-display text-xs font-medium uppercase tracking-[0.26em] text-[#F5C64F]">Technology</p>
+          <h2 className="heading-gradient mt-3 font-display text-3xl font-bold sm:text-4xl">Tools selected for the work.</h2>
+          <p className="body-copy mt-3 max-w-2xl">These technologies appear in Xyron’s published service and project descriptions. The stack for each engagement depends on its requirements.</p>
+          <ul className="mt-7 flex flex-wrap gap-2">
+            {technologies.map((technology) => <li key={technology} className="rounded-full border border-white/10 bg-white/[0.025] px-3 py-2 text-sm text-white/70">{technology}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section id="testimonials" className="border-t border-white/8 bg-[#1B1C1E] py-16 sm:py-20">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+          <p className="font-display text-xs font-medium uppercase tracking-[0.26em] text-[#F5C64F]">Client feedback</p>
+          <h2 className="heading-gradient mt-3 font-display text-3xl font-bold sm:text-4xl">Verified testimonials</h2>
+          <p className="body-copy mt-4 max-w-2xl leading-relaxed">No client testimonials have been provided for publication. Xyron’s project pages describe product capabilities and are not presented as client endorsements or measured results.</p>
+          <Link href="/testimonials" className="mt-4 inline-block text-sm text-[#FFE3A0] hover:text-white">Testimonial policy →</Link>
+        </div>
+      </section>
+
+      <section id="faq" className="border-t border-white/8 bg-[#242527] py-20 sm:py-28">
+        <div className="mx-auto max-w-[1100px] px-5 sm:px-8 lg:px-12">
+          <p className="font-display text-xs font-medium uppercase tracking-[0.26em] text-[#F5C64F]">FAQ</p>
+          <h2 className="heading-gradient mt-3 font-display text-3xl font-bold sm:text-5xl">A few useful answers.</h2>
+          <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
+            {faqs.map((faq) => (
+              <details key={faq.question} className="group py-5">
+                <summary className="cursor-pointer list-none pr-6 font-display text-base font-semibold marker:hidden sm:text-lg">
+                  <span>{faq.question}</span><span aria-hidden="true" className="float-right text-[#F5C64F] group-open:rotate-45">+</span>
+                </summary>
+                <p className="body-copy mt-3 max-w-3xl leading-relaxed">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+          <Link href="/faq" className="mt-5 inline-block text-sm text-[#FFE3A0] hover:text-white">All frequently asked questions →</Link>
+        </div>
+      </section>
 
       {/* CONTACT SECTION */}
       <section
@@ -276,7 +368,7 @@ export default function LandingSections() {
 
         <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.75, ease: REVEAL_EASE }}
@@ -298,6 +390,12 @@ export default function LandingSections() {
             </p>
 
             <div className="relative z-10 mt-8 flex flex-col items-center justify-center gap-3 sm:mt-10 sm:flex-row sm:gap-4">
+              <Link
+                href="/request-quote"
+                className="btn-gold min-h-[48px] w-full rounded-full px-8 py-3.5 text-sm sm:w-auto"
+              >
+                Request a Quote
+              </Link>
               <a
                 href={WHATSAPP_URL}
                 target="_blank"

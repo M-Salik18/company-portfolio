@@ -263,10 +263,10 @@ function ReducedMotionHero() {
               Chat on WhatsApp
             </a>
             <Link
-              href="/#projects"
+              href="/request-quote"
               className="btn-gradient-border rounded-full px-7 py-3.5 text-sm font-medium"
             >
-              See our projects
+              Request a Quote
             </Link>
           </div>
         </div>
@@ -870,10 +870,10 @@ function ScrollSequenceStage() {
                 Chat on WhatsApp
               </a>
               <Link
-                href="/#projects"
+                href="/request-quote"
                 className="btn-gradient-border min-h-[38px] w-full max-w-[230px] rounded-full px-5 py-2 text-xs font-medium sm:min-h-[40px] sm:w-auto sm:max-w-none sm:px-6 sm:py-2.5 sm:text-[13px]"
               >
-                See our projects
+                Request a Quote
               </Link>
             </div>
           </div>
