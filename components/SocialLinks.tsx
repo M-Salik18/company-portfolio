@@ -1,4 +1,4 @@
-import { SOCIAL_LINKS } from "@/lib/site";
+import { BRAND, SOCIAL_LINKS } from "@/lib/site";
 
 type SocialName = (typeof SOCIAL_LINKS)[number]["name"];
 
@@ -58,8 +58,8 @@ export default function SocialLinks({
           key={social.name}
           href={social.href}
           target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`XYRON on ${social.name}`}
+          rel="me noopener noreferrer"
+          aria-label={`${BRAND.name} on ${social.name}`}
           title={social.name}
           className={
             variant === "pill"

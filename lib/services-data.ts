@@ -26,18 +26,20 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     shortTitle: "Web development",
     seoTitle: "Web Development Company Sri Lanka — Custom Websites & Web Apps",
     seoDescription:
-      "Xyron Tech is a web development company in Sri Lanka building fast, SEO-ready websites, SaaS portals, and custom web applications for local and global businesses.",
+      "Xyron is a web development company in Sri Lanka building fast, SEO-ready websites, SaaS portals, and custom web applications for local and global businesses.",
     keywords: [
       "Web Development Company Sri Lanka",
       "Custom Web Development Sri Lanka",
       "Next.js Development Sri Lanka",
-      "Xyron Tech Web Development",
+      "Xyron Web Development",
+      "Xyron Tech",
+      "Xyron Sri Lanka",
     ],
     heroHeadline: "High-speed websites and web platforms built for conversion and search.",
     heroSummary:
       "We design and engineer custom business websites, client portals, and multilingual web applications using modern full-stack architectures.",
     overview:
-      "Modern businesses need more than static templates. Xyron Tech builds server-rendered and statically optimized web platforms with clean semantic HTML, fast Core Web Vitals, strong security defaults, and maintainable codebases.",
+      "Modern businesses need more than static templates. Xyron builds server-rendered and statically optimized web platforms with clean semantic HTML, fast Core Web Vitals, strong security defaults, and maintainable codebases.",
     deliverables: [
       {
         title: "Custom Business Websites",
@@ -65,12 +67,12 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     relatedProjectSlug: "routex",
     faqs: [
       {
-        question: "What technologies does Xyron Tech use for web development?",
+        question: "What technologies does Xyron use for web development?",
         answer:
           "We primarily build with Next.js, React, TypeScript, Tailwind CSS, Node.js, and modern relational or edge databases tailored to each project's performance and security requirements.",
       },
       {
-        question: "Are Xyron Tech websites optimized for Google SEO and Core Web Vitals?",
+        question: "Are Xyron websites optimized for Google SEO and Core Web Vitals?",
         answer:
           "Yes. Every web build includes semantic HTML structure, clean canonical metadata, Schema.org structured data, responsive images, and fast server/static rendering.",
       },
@@ -83,7 +85,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     shortTitle: "Software and apps",
     seoTitle: "Mobile App & Custom Software Development Sri Lanka",
     seoDescription:
-      "Custom mobile app development and SaaS software engineering in Sri Lanka by Xyron Tech. Cross-platform Flutter apps, PWAs, and scalable business systems.",
+      "Custom mobile app development and SaaS software engineering in Sri Lanka by Xyron. Cross-platform Flutter apps, PWAs, and scalable business systems.",
     keywords: [
       "Mobile App Development Sri Lanka",
       "Custom Software Development Sri Lanka",
@@ -94,7 +96,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     heroSummary:
       "From cross-platform Flutter mobile apps to tailored SaaS platforms, we build reliable software that fits your exact operational workflows.",
     overview:
-      "Off-the-shelf software forces teams into rigid workarounds. Xyron Tech develops custom web and mobile applications that connect field teams, customers, and management in real time.",
+      "Off-the-shelf software forces teams into rigid workarounds. Xyron develops custom web and mobile applications that connect field teams, customers, and management in real time.",
     deliverables: [
       {
         title: "Cross-Platform Mobile Apps",
@@ -122,7 +124,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     relatedProjectSlug: "routex",
     faqs: [
       {
-        question: "Does Xyron Tech build both Android and iOS mobile apps?",
+        question: "Does Xyron build both Android and iOS mobile apps?",
         answer:
           "Yes. We build cross-platform mobile apps using Flutter and React-based architectures so your application runs smoothly on both Android and iOS from a unified codebase.",
       },
@@ -140,7 +142,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     shortTitle: "E-commerce & integrations",
     seoTitle: "E-commerce Development Sri Lanka — Online Stores & Integrations",
     seoDescription:
-      "E-commerce website and online store development in Sri Lanka by Xyron Tech. Custom storefronts, payment gateways, inventory sync, and conversion-focused UX.",
+      "E-commerce website and online store development in Sri Lanka by Xyron. Custom storefronts, payment gateways, inventory sync, and conversion-focused UX.",
     keywords: [
       "E-commerce Development Sri Lanka",
       "Online Store Development Sri Lanka",
@@ -151,7 +153,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     heroSummary:
       "We build fast, mobile-first e-commerce storefronts with clean product discovery, streamlined checkout, and connected inventory and analytics.",
     overview:
-      "E-commerce shoppers on mobile expect instant page loads and frictionless checkout. Xyron Tech crafts custom online stores and data integrations that elevate brand presentation and simplify order management.",
+      "E-commerce shoppers on mobile expect instant page loads and frictionless checkout. Xyron crafts custom online stores and data integrations that elevate brand presentation and simplify order management.",
     deliverables: [
       {
         title: "Custom E-commerce Storefronts",
@@ -179,7 +181,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     relatedProjectSlug: "clothing",
     faqs: [
       {
-        question: "Can Xyron Tech integrate Sri Lankan and international payment gateways?",
+        question: "Can Xyron integrate Sri Lankan and international payment gateways?",
         answer:
           "Yes. We integrate local Sri Lankan payment gateways as well as international providers depending on your target market and currency requirements.",
       },
@@ -197,7 +199,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     shortTitle: "Cybersecurity",
     seoTitle: "Cybersecurity Company Sri Lanka — Assessments, Hardening & SIEM",
     seoDescription:
-      "Cybersecurity services in Sri Lanka by Xyron Tech. Vulnerability assessments, web & server hardening, and SIEM deployment within clear written scope.",
+      "Cybersecurity services in Sri Lanka by Xyron. Vulnerability assessments, web & server hardening, and SIEM deployment within clear written scope.",
     keywords: [
       "Cybersecurity Company Sri Lanka",
       "Vulnerability Assessment Sri Lanka",
@@ -208,7 +210,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     heroSummary:
       "We help businesses identify vulnerabilities, harden web applications and servers, and deploy practical security monitoring.",
     overview:
-      "Security is most effective when built into infrastructure and application lifecycles. Xyron Tech conducts authorized vulnerability assessments, server and cloud hardening, and SIEM setup with clear reporting and remediation guidance.",
+      "Security is most effective when built into infrastructure and application lifecycles. Xyron conducts authorized vulnerability assessments, server and cloud hardening, and SIEM setup with clear reporting and remediation guidance.",
     deliverables: [
       {
         title: "Authorized Vulnerability Assessments",
@@ -235,7 +237,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     ],
     faqs: [
       {
-        question: "How does Xyron Tech conduct cybersecurity assessments?",
+        question: "How does Xyron conduct cybersecurity assessments?",
         answer:
           "All assessments are performed strictly within a pre-agreed written scope and authorization, focusing on identifying real risks and providing practical remediation steps.",
       },
@@ -253,7 +255,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     shortTitle: "AI and automation",
     seoTitle: "AI Automation Services Sri Lanka — Chatbots, Search & Workflows",
     seoDescription:
-      "AI automation services in Sri Lanka by Xyron Tech. Custom AI chatbots, document search, lead capture, and workflow automation for modern businesses.",
+      "AI automation services in Sri Lanka by Xyron. Custom AI chatbots, document search, lead capture, and workflow automation for modern businesses.",
     keywords: [
       "AI Automation Services Sri Lanka",
       "AI Chatbot Development Sri Lanka",
@@ -264,7 +266,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     heroSummary:
       "We build practical AI assistants, document search systems, lead capture flows, and forecasting pipelines integrated into your business tools.",
     overview:
-      "Instead of hype, Xyron Tech focuses on measurable automation: reducing manual data entry, accelerating customer responses, and turning internal documents or operational data into actionable answers.",
+      "Instead of hype, Xyron focuses on measurable automation: reducing manual data entry, accelerating customer responses, and turning internal documents or operational data into actionable answers.",
     deliverables: [
       {
         title: "Customer & Internal AI Assistants",
@@ -292,7 +294,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     relatedProjectSlug: "routex",
     faqs: [
       {
-        question: "What kind of AI automation does Xyron Tech build?",
+        question: "What kind of AI automation does Xyron build?",
         answer:
           "We build custom knowledge-base chatbots, document search tools, automated lead-capture workflows, and machine-learning forecasting models integrated with your existing systems.",
       },
@@ -310,7 +312,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     shortTitle: "UI/UX and branding",
     seoTitle: "UI UX Design Company Sri Lanka — Brand Identity & Product Design",
     seoDescription:
-      "UI/UX design and branding company in Sri Lanka. Xyron Tech crafts brand identities, wireframes, interactive prototypes, and scalable design systems.",
+      "UI/UX design and branding company in Sri Lanka. Xyron crafts brand identities, wireframes, interactive prototypes, and scalable design systems.",
     keywords: [
       "UI UX Design Company Sri Lanka",
       "Branding Agency Sri Lanka",
@@ -321,7 +323,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     heroSummary:
       "We design intuitive user journeys, high-contrast visual systems, and interactive prototypes that translate cleanly into production code.",
     overview:
-      "Great engineering deserves clear design. Xyron Tech combines brand identity, UX architecture, and accessible UI systems so every website, dashboard, and mobile app feels intentional and effortless to use.",
+      "Great engineering deserves clear design. Xyron combines brand identity, UX architecture, and accessible UI systems so every website, dashboard, and mobile app feels intentional and effortless to use.",
     deliverables: [
       {
         title: "UI/UX Wireframing & Prototyping",
@@ -362,7 +364,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     shortTitle: "Cloud and DevOps",
     seoTitle: "Cloud & DevOps Services Sri Lanka — CI/CD, Docker & Hosting",
     seoDescription:
-      "Cloud and DevOps engineering in Sri Lanka by Xyron Tech. VPS setup, Docker containerization, CI/CD pipelines, automated backups, and uptime monitoring.",
+      "Cloud and DevOps engineering in Sri Lanka by Xyron. VPS setup, Docker containerization, CI/CD pipelines, automated backups, and uptime monitoring.",
     keywords: [
       "Cloud and DevOps Sri Lanka",
       "DevOps Services Sri Lanka",
@@ -373,7 +375,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     heroSummary:
       "We configure production servers, Dockerized workloads, CI/CD pipelines, backups, and monitoring so your software stays fast and available.",
     overview:
-      "Downtime and manual deployments slow teams down. Xyron Tech sets up clean, reproducible cloud environments with automated testing, zero-downtime releases, and verified backup strategies.",
+      "Downtime and manual deployments slow teams down. Xyron sets up clean, reproducible cloud environments with automated testing, zero-downtime releases, and verified backup strategies.",
     deliverables: [
       {
         title: "VPS & Cloud Environment Setup",
@@ -400,7 +402,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     ],
     faqs: [
       {
-        question: "Can Xyron Tech manage deployments on Vercel, Cloudflare, or custom VPS?",
+        question: "Can Xyron manage deployments on Vercel, Cloudflare, or custom VPS?",
         answer:
           "Yes. We configure and maintain deployments across Vercel, Cloudflare, and Linux VPS environments depending on your workload and budget.",
       },
@@ -413,7 +415,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     shortTitle: "IT support",
     seoTitle: "IT Consulting & Support Sri Lanka — Business Technology Advisory",
     seoDescription:
-      "IT consulting and remote support in Sri Lanka by Xyron Tech. Microsoft 365, Google Workspace, small-office networks, and ongoing technical advisory.",
+      "IT consulting and remote support in Sri Lanka by Xyron. Microsoft 365, Google Workspace, small-office networks, and ongoing technical advisory.",
     keywords: [
       "IT Consulting Sri Lanka",
       "IT Support Sri Lanka",
@@ -424,7 +426,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     heroSummary:
       "We help businesses choose the right technology stack, configure Microsoft 365 or Google Workspace, and keep daily systems running smoothly.",
     overview:
-      "Growing companies need practical technical guidance without bloated retainers. Xyron Tech provides clear IT consulting, workspace administration, network setup, and responsive remote support.",
+      "Growing companies need practical technical guidance without bloated retainers. Xyron provides clear IT consulting, workspace administration, network setup, and responsive remote support.",
     deliverables: [
       {
         title: "Technology & Architecture Consulting",

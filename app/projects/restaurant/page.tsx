@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import ProjectDetailLayout from "@/components/ProjectDetailLayout";
 
-export const metadata: Metadata = {
-  title: "DineFlow — XYRON",
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "DineFlow — Restaurant Management System",
   description:
-    "Restaurant ordering, table reservations, live kitchen workflow and analytics in one platform.",
-};
+    "DineFlow by Xyron: restaurant ordering, table reservations, live kitchen workflow and analytics in one platform.",
+  path: "/projects/restaurant",
+  keywords: ["Xyron", "DineFlow", "Restaurant Management System", "Xyron Sri Lanka"],
+});
 
 export default function RestaurantProjectPage() {
   return (

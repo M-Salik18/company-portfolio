@@ -3,14 +3,14 @@ export const SITE_URL = (
 ).replace(/\/+$/, "");
 
 export const BRAND = {
-  name: "XYRON",
-  fullName: "Xyron Tech",
-  tagline: "Built to do real work.",
+  name: "Xyron",
+  alternateNames: ["Xyron Tech", "Xyron Sri Lanka", "xyron.lk"],
+  tagline: "Digital Solutions for Businesses",
   description:
-    "Xyron Tech is a software development, web engineering, cybersecurity, and AI automation company in Sri Lanka serving businesses locally and worldwide.",
+    "Xyron (also searched as Xyron Tech) is a digital solutions company in Sri Lanka delivering web development, custom software, mobile apps, AI automation, and cybersecurity for local and international businesses.",
   email: "xyron.comp@gmail.com",
   whatsapp: "94781942757",
-  whatsappMessage: "Hi XYRON, I would like to discuss a project.",
+  whatsappMessage: "Hi Xyron, I would like to discuss a project.",
   location: "Sri Lanka",
   areaServed: ["Sri Lanka", "Worldwide"],
 } as const;

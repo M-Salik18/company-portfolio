@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Xyron Tech — Software, Web, Cybersecurity & AI Automation in Sri Lanka";
+export const alt = "Xyron | Web Development, AI & Cybersecurity in Sri Lanka";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -26,31 +26,37 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             gap: "16px",
-            fontSize: "20px",
-            letterSpacing: "0.28em",
-            textTransform: "uppercase",
+            fontSize: "22px",
+            letterSpacing: "0.2em",
             color: "#F5C64F",
             fontWeight: 600,
           }}
         >
-          <span>XYRON TECH</span>
+          <span>Xyron</span>
           <span style={{ color: "rgba(255,255,255,0.35)" }}>·</span>
-          <span style={{ color: "rgba(255,255,255,0.7)", letterSpacing: "0.14em" }}>
-            SRI LANKA & WORLDWIDE
+          <span
+            style={{
+              color: "rgba(255,255,255,0.7)",
+              letterSpacing: "0.12em",
+              fontSize: "18px",
+              textTransform: "uppercase",
+            }}
+          >
+            Sri Lanka &amp; Worldwide
           </span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "960px" }}>
           <div
             style={{
-              fontSize: "64px",
+              fontSize: "62px",
               fontWeight: 700,
               lineHeight: 1.06,
               letterSpacing: "-0.03em",
               color: "#FFFFFF",
             }}
           >
-            Built to do real work.
+            Digital Solutions for Businesses
           </div>
           <div
             style={{
@@ -59,7 +65,7 @@ export default function OpenGraphImage() {
               color: "rgba(255,255,255,0.72)",
             }}
           >
-            Web Development, Mobile Apps, E-commerce, Cybersecurity, AI Automation & IT Consulting.
+            Web Development, AI Automation, Cybersecurity &amp; Custom Software in Sri Lanka.
           </div>
         </div>
 
@@ -74,7 +80,7 @@ export default function OpenGraphImage() {
             color: "rgba(255,255,255,0.6)",
           }}
         >
-          <span>Custom Software & Digital Systems</span>
+          <span>Official website of Xyron</span>
           <span style={{ color: "#FFE3A0" }}>xyron.lk</span>
         </div>
       </div>

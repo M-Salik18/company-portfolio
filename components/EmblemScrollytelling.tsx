@@ -200,10 +200,10 @@ function ReducedMotionHero() {
       <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         <div className="text-center">
           <h1 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#FFE3A0] sm:text-3xl lg:text-4xl">
-            Built to do real work.
+            Xyron – Digital Solutions for Businesses
           </h1>
           <p className="body-copy mx-auto mt-2 max-w-xl text-base leading-relaxed sm:text-lg">
-            Websites and software for your business.
+            Web development, AI automation, and cybersecurity in Sri Lanka.
           </p>
         </div>
 
@@ -216,7 +216,7 @@ function ReducedMotionHero() {
             />
             <img
               src={SEQUENCE_CONFIG.desktopStart}
-              alt="Assembled gold XYRON X emblem"
+              alt="Assembled gold Xyron emblem"
               className="h-auto w-full canvas-edge-mask"
             />
           </picture>
@@ -672,7 +672,7 @@ function ScrollSequenceStage() {
     <section
       id="top"
       ref={sectionRef}
-      aria-label="XYRON emblem showcase"
+      aria-label="Xyron emblem showcase"
       className="relative h-[420vh] w-full bg-[#1B1C1E]"
     >
       {/* Sticky full-screen stage */}
@@ -707,7 +707,7 @@ function ScrollSequenceStage() {
               />
               <img
                 src={SEQUENCE_CONFIG.desktopStart}
-                alt="Assembled gold XYRON X emblem"
+                alt="Assembled gold Xyron emblem"
                 fetchPriority="high"
                 decoding="sync"
                 className="h-[82vh] w-auto max-w-[114vw] object-contain canvas-edge-mask mix-blend-lighten md:h-[98vh] md:max-w-none"
@@ -719,7 +719,7 @@ function ScrollSequenceStage() {
         {/* Full-bleed hardware-accelerated HTML5 Canvas with soft feathered edge mask */}
         <canvas
           ref={canvasRef}
-          aria-label="Animated gold XYRON emblem separating into layered precision plates and reassembling on scroll"
+          aria-label="Animated gold Xyron emblem separating into layered precision plates and reassembling on scroll"
           role="img"
           className="absolute inset-0 h-full w-full canvas-edge-mask mix-blend-lighten"
           style={{
@@ -768,12 +768,12 @@ function ScrollSequenceStage() {
           style={{ opacity: beat1Opacity }}
           className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-end px-5 pt-[max(5.5rem,calc(env(safe-area-inset-top)+4.75rem))] pb-16 text-center sm:px-8 sm:pt-24 sm:pb-14"
         >
-          <motion.div style={{ y: beat1BottomY }} className="max-w-xl">
-            <h1 className="font-display text-lg font-semibold tracking-[-0.02em] text-[#FFE3A0] sm:text-2xl lg:text-3xl">
-              Built to do real work.
+          <motion.div style={{ y: beat1BottomY }} className="max-w-2xl">
+            <h1 className="font-display text-xl font-semibold leading-tight tracking-[-0.02em] text-[#FFE3A0] sm:text-2xl lg:text-3xl">
+              Xyron – Digital Solutions for Businesses
             </h1>
             <p className="body-copy mt-1.5 text-[13.5px] leading-relaxed sm:mt-2 sm:text-base lg:text-[17px]">
-              Websites and software for your business.
+              Web development, AI automation, and cybersecurity in Sri Lanka.
             </p>
           </motion.div>
         </motion.div>

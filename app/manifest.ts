@@ -3,7 +3,7 @@ import { BRAND } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${BRAND.fullName} — Digital Solutions & Software Engineering`,
+    name: `${BRAND.name} — ${BRAND.tagline}`,
     short_name: BRAND.name,
     description: BRAND.description,
     start_url: "/",

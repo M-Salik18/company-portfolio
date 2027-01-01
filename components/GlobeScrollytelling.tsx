@@ -305,7 +305,7 @@ export default function GlobeScrollytelling() {
     return (
       <section
         id="network"
-        aria-label="XYRON Global Network"
+        aria-label="Xyron Global Network"
         className="relative overflow-x-clip border-t border-white/8 bg-[#1B1C1E] py-20 sm:py-28"
       >
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
@@ -321,7 +321,7 @@ export default function GlobeScrollytelling() {
           <div className="mx-auto my-10 max-w-sm sm:max-w-md">
             <img
               src={GLOBE_CONFIG.firstFrame}
-              alt="XYRON global network globe"
+              alt="Xyron global network globe"
               className="h-auto w-full canvas-edge-mask mix-blend-lighten"
             />
           </div>
@@ -348,7 +348,7 @@ export default function GlobeScrollytelling() {
     <section
       id="network"
       ref={sectionRef}
-      aria-label="XYRON Global Network"
+      aria-label="Xyron Global Network"
       className="relative h-[300vh] w-full border-t border-white/8 bg-[#1B1C1E]"
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#1B1C1E]">
@@ -367,7 +367,7 @@ export default function GlobeScrollytelling() {
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
             <img
               src={GLOBE_CONFIG.firstFrame}
-              alt="XYRON global network globe"
+              alt="Xyron global network globe"
               className="h-[48vh] w-auto max-w-[78vw] object-contain canvas-edge-mask mix-blend-lighten md:h-[60vh] md:max-w-none"
             />
           </div>
@@ -376,7 +376,7 @@ export default function GlobeScrollytelling() {
         {/* Scroll-linked globe canvas */}
         <canvas
           ref={canvasRef}
-          aria-label="Interactive rotating globe showing XYRON's worldwide network"
+          aria-label="Interactive rotating globe showing Xyron's worldwide network"
           role="img"
           className="absolute inset-0 h-full w-full canvas-edge-mask mix-blend-lighten"
           style={{

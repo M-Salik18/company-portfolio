@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import ProjectDetailLayout from "@/components/ProjectDetailLayout";
 
-export const metadata: Metadata = {
-  title: "Moda — XYRON",
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Moda — Clothing Brand & Online Store",
   description:
-    "Clothing brand and online store featuring curated seasonal collections, lookbooks and a streamlined checkout experience.",
-};
+    "Moda by Xyron: clothing brand and online store featuring curated seasonal collections, lookbooks and a streamlined checkout experience.",
+  path: "/projects/clothing",
+  keywords: ["Xyron", "Moda", "E-Commerce Development Sri Lanka", "Xyron Sri Lanka"],
+});
 
 export default function ClothingProjectPage() {
   return (

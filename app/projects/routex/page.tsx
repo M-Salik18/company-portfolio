@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import ProjectDetailLayout from "@/components/ProjectDetailLayout";
 
-export const metadata: Metadata = {
-  title: "RouteX — XYRON",
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "RouteX — Logistics Management System",
   description:
-    "Logistics management with route optimisation, delivery tracking, inventory management and forecasting.",
-};
+    "RouteX by Xyron: logistics management with route optimisation, delivery tracking, inventory management and AI forecasting.",
+  path: "/projects/routex",
+  keywords: ["Xyron", "RouteX", "Logistics Management System", "Xyron Sri Lanka"],
+});
 
 export default function RouteXPage() {
   return (
