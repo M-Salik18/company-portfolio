@@ -7,7 +7,7 @@ export const BRAND = {
   alternateNames: ["Xyron Tech", "Xyron Sri Lanka", "xyron.lk"],
   tagline: "Digital Solutions for Businesses",
   description:
-    "Xyron (also searched as Xyron Tech) is a digital solutions company in Sri Lanka delivering web development, custom software, mobile apps, AI automation, and cybersecurity for local and international businesses.",
+    "Xyron is a digital solutions company in Sri Lanka delivering web development, custom software, mobile apps, AI automation, and cybersecurity for local and international businesses.",
   email: "xyron.comp@gmail.com",
   whatsapp: "94781942757",
   whatsappMessage: "Hi Xyron, I would like to discuss a project.",

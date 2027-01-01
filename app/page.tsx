@@ -3,7 +3,8 @@ import Navbar from "@/components/Navbar";
 import EmblemScrollytelling from "@/components/EmblemScrollytelling";
 import LandingSections from "@/components/LandingSections";
 import Footer from "@/components/Footer";
-import { webPageJsonLd } from "@/lib/seo";
+import { serviceJsonLd, webPageJsonLd } from "@/lib/seo";
+import { SERVICE_DETAILS } from "@/lib/services-data";
 import { SITE_URL } from "@/lib/site";
 
 const HOME_TITLE = "Xyron | Web Development, AI & Cybersecurity in Sri Lanka";
@@ -39,6 +40,14 @@ export default function HomePage() {
     description: HOME_DESCRIPTION,
     path: "/",
   });
+  const serviceSchemas = SERVICE_DETAILS.map((service) =>
+    serviceJsonLd({
+      name: service.name,
+      description: service.seoDescription,
+      path: "/#services",
+      serviceType: service.name,
+    })
+  );
 
   return (
     <div className="min-h-screen bg-[#1B1C1E] text-white">
@@ -46,6 +55,13 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
       />
+      {serviceSchemas.map((schema) => (
+        <script
+          key={schema.name}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
       <Navbar />
       <main id="main-content">
         <EmblemScrollytelling />
